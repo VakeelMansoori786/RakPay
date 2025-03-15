@@ -1,0 +1,142 @@
+<div class="col-12 xl:col-12">
+    <div class="p-fluid p-formgrid grid">
+        <div class="col-12 md:col-4 lg:col-4">
+            <label htmlFor="pg">Gateway</label>
+            <p-dropdown 
+                    [(ngModel)]="pg" 
+                    [options]="gatewayList"
+                    optionLabel="Text"
+                    optionName="Value"
+                    placeholder="Select a Gateway"
+                    (onChange)="GetPGAccount()"
+                    [filter]="true"
+        filterBy="Value" 
+                     />
+        </div>
+        <div class="col-12 md:col-4 lg:col-4" *ngIf="pgAccountList.length>0">
+            <label htmlFor="pgaccount">Account</label>
+            <p-dropdown 
+                    [(ngModel)]="pgaccount" 
+                    [options]="pgAccountList"
+                    optionLabel="Text"
+                    optionName="Value"
+                    placeholder="Select a Account"
+                    (onChange)="GetPayinReport()"
+                    [filter]="true"
+        filterBy="Value" 
+                     />
+        </div>
+    </div>
+    <p-table #dt1 [value]="mainList"    dataKey="id"
+    [rows]="100"
+    class="table-sm mt-1"
+    [rowsPerPageOptions]="[10, 25, 50]"
+    [loading]="loading"
+    [paginator]="true" [globalFilterFields]="['gatway','accountName','todayCollection']" responsiveLayout="scroll">
+        <ng-template pTemplate="caption">
+            <div class="flex justify-content-between flex-column sm:flex-row">
+                <button pButton label="Clear" class="p-button-outlined mb-2" icon="pi pi-filter-slash" (click)="clear(dt1)"></button>
+                <span class="p-input-icon-left mb-2">
+                    <i class="pi pi-search"></i>
+                    <input pInputText type="Text" #filter (input)="onGlobalFilter(dt1, $event)" placeholder="Search Keyword" class="w-full"/>
+                </span>
+            </div>
+        </ng-template>
+        
+        <ng-template pTemplate="header">
+            <tr>
+                <th class="th">Gatway</th>
+                <th class="th">Account Name</th>
+                <th class="th">Total Amount</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-mainList >
+            <tr *ngIf="!loading">
+                <td  class="td">
+                    {{mainList.Gatway }}
+                </td>
+                <td  class="td" [innerHTML]="mainList.AccountName">
+             
+                </td>
+                <td  class="td">
+                    <span *ngIf="mainList.AccountName=='<b>Total</b>'"><strong>{{mainList.TodayCollection }}</strong></span>
+                    <span *ngIf="mainList.AccountName!='<b>Total</b>'">{{mainList.TodayCollection  }}</span>
+                   
+                </td>
+            
+                
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+            <tr>
+                <td colspan="8">No data found.</td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="loadingbody">
+            <tr>
+                <td><p-skeleton /></td>
+                <td><p-skeleton /></td>
+                <td><p-skeleton /></td>
+               
+            </tr>
+            <tr>
+                <td><p-skeleton /></td>
+                <td><p-skeleton /></td>
+                <td><p-skeleton /></td>
+               
+            </tr>  <tr>
+                <td><p-skeleton /></td>
+                <td><p-skeleton /></td>
+                <td><p-skeleton /></td>
+               
+            </tr>  <tr>
+                <td><p-skeleton /></td>
+                <td><p-skeleton /></td>
+                <td><p-skeleton /></td>
+               
+            </tr>  <tr>
+                <td><p-skeleton /></td>
+                <td><p-skeleton /></td>
+                <td><p-skeleton /></td>
+               
+            </tr>  <tr>
+                <td><p-skeleton /></td>
+                <td><p-skeleton /></td>
+                <td><p-skeleton /></td>
+               
+            </tr>  <tr>
+                <td><p-skeleton /></td>
+                <td><p-skeleton /></td>
+                <td><p-skeleton /></td>
+               
+            </tr>  <tr>
+                <td><p-skeleton /></td>
+                <td><p-skeleton /></td>
+                <td><p-skeleton /></td>
+               
+            </tr>  <tr>
+                <td><p-skeleton /></td>
+                <td><p-skeleton /></td>
+                <td><p-skeleton /></td>
+               
+            </tr>  <tr>
+                <td><p-skeleton /></td>
+                <td><p-skeleton /></td>
+                <td><p-skeleton /></td>
+               
+            </tr>  <tr>
+                <td><p-skeleton /></td>
+                <td><p-skeleton /></td>
+                <td><p-skeleton /></td>
+               
+            </tr>  <tr>
+                <td><p-skeleton /></td>
+                <td><p-skeleton /></td>
+                <td><p-skeleton /></td>
+               
+            </tr>
+        </ng-template>
+    </p-table>
+   
+
+</div>

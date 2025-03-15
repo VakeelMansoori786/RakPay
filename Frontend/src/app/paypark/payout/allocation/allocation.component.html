@@ -1,0 +1,144 @@
+<p-toast key="tst" position="top-center"></p-toast>
+<div class="col-12">
+    <div class="card">
+      <form (ngSubmit)="Allocation()" class="p-fluid grid formgrid" #updateAssignForm="ngForm">
+        <!-- UDF1 -->
+        <div class="col-12 md:col-6">
+          <label for="Reason">Reason (update)<span style="color: red;">*</span></label>
+          <input pInputText [(ngModel)]="criteriaUpdateAssign.Reason" name="Reason" id="Reason" placeholder="Enter Reason" required
+          [ngClass]="{'ng-invalid ng-dirty': updateAssignForm.submitted && updateAssignForm.controls['Reason']?.errors?.required}"
+          >
+        </div>
+
+
+        <!-- UDF2 -->
+        <div class="col-12 md:col-3">
+          <label for="UDF2"><strong>PG (update)</strong><span style="color: red;">*</span></label>
+          <p-dropdown 
+          [(ngModel)]="criteriaUpdateAssign.Udf2" 
+          [options]="pgList"
+          name="Udf2"
+          optionLabel="Text"
+          optionText="Value"
+          filterBy="Value"
+          [filter]="true"
+          [showClear]="true"
+          (onChange)="GetPayoutAccount($event.value.Value)"
+
+          placeholder="Select PG" required
+          [ngClass]="{'ng-invalid ng-dirty': updateAssignForm.submitted && updateAssignForm.controls['Udf2']?.errors?.required}"/>
+            </div>
+      
+        <div class="col-12 md:col-3">
+          <label for="AccountName"><strong>Account Name (update)</strong></label>
+          <p-dropdown 
+          [(ngModel)]="criteriaUpdateAssign.AccountName" 
+          [options]="pgAccountList"
+          name="AccountName"
+          optionLabel="Text"
+          optionText="Value"
+          filterBy="Value"
+          [filter]="true"
+          [showClear]="true"
+
+          placeholder="Select Account" required
+          [ngClass]="{'ng-invalid ng-dirty': updateAssignForm.submitted && updateAssignForm.controls['AccountName']?.errors?.required}"/>
+
+        </div>
+
+
+        <div class="col-12 md:col-3">
+          <label for="Status">Limit<span style="color: red;">*</span></label>
+          <input type="number" pInputText [(ngModel)]="criteriaUpdateAssign.Limit" name="Limit" id="Limit" placeholder="Enter Limit" required
+          [ngClass]="{'ng-invalid ng-dirty': updateAssignForm.submitted && updateAssignForm.controls['Limit']?.errors?.required}">
+        </div>
+
+        <!-- Account IFSC -->
+        <div class="col-12 md:col-3">
+          <label for="AccountIfsc">Account IFSC (where)</label>
+          <div class="p-inputgroup  width-150px">
+            <p-dropdown [options]="sqlLikeOperators" [showClear]="true" [(ngModel)]="criteriaUpdateAssign.AccountIfscOperator" name="AccountIfscOperator" id="AccountIfscOperator" placeholder="Select Operator" required></p-dropdown>
+            <input pInputText [(ngModel)]="criteriaUpdateAssign.AccountIfsc" name="AccountIfsc" id="AccountIfsc" placeholder="Enter Account IFSC" required>
+          </div>
+        </div>
+
+        <!-- UDF2 -->
+        <div class="col-12 md:col-3">
+          <label for="Other2">UDF2 (where)<span style="color: red;">*</span></label>
+          <div class="p-inputgroup  width-150px">
+          <p-dropdown [options]="sqlInOperators" [showClear]="true" [(ngModel)]="criteriaUpdateAssign.Other3" name="Other3" id="Other3" placeholder="Select Operator" required></p-dropdown>
+          <input pInputText [(ngModel)]="criteriaUpdateAssign.Other2" name="Other2" id="Other2" placeholder="Enter Udf2" required
+          [ngClass]="{'ng-invalid ng-dirty': updateAssignForm.submitted && updateAssignForm.controls['Other2']?.errors?.required}">
+        </div>
+      </div>
+        
+
+        <!-- Status -->
+        <div class="col-12 md:col-3">
+          <label for="Status">Status (where)<span style="color: red;">*</span></label>
+          <input pInputText [(ngModel)]="criteriaUpdateAssign.Status" name="Status" id="Status" placeholder="Enter Status" required
+          [ngClass]="{'ng-invalid ng-dirty': updateAssignForm.submitted && updateAssignForm.controls['Status']?.errors?.required}">
+        </div>
+       <!-- Min Amount -->
+       <div class="col-12 md:col-3">
+        <label for="Amount1">Amount (where)</label>
+        <div class="p-inputgroup width-150px">
+          <p-dropdown [options]="sqlOperators" [showClear]="true" [(ngModel)]="criteriaUpdateAssign.Amount1Operator" name="Amount1Operator" id="Amount1Operator" placeholder="Select" 
+                   
+                        [ngClass]="{'ng-invalid ng-dirty': updateAssignForm.submitted && updateAssignForm.controls['Amount1Operator']?.errors?.required}">
+          </p-dropdown>
+          <p-inputNumber mode="decimal"  inputId="locale-indian" locale="en-IN"  name="Amount1" [(ngModel)]="criteriaUpdateAssign.Amount1"  [ngClass]="{'ng-invalid ng-dirty': updateAssignForm.submitted && updateAssignForm.controls['Amount1']?.errors?.required}"></p-inputNumber>
+                     
+        </div>
+      </div>
+      <!-- Max Amount -->
+      <div class="col-12 md:col-3">
+        <label for="Amount2">Amount  (where)</label>
+        <div class="p-inputgroup width-150px">
+          <p-dropdown [options]="sqlOperators" [showClear]="true" [(ngModel)]="criteriaUpdateAssign.Amount2Operator" name="Amount2Operator" id="Amount2Operator" placeholder="Select" 
+                     [ngClass]="{'ng-invalid ng-dirty': updateAssignForm.submitted && updateAssignForm.controls['Amount2Operator']?.errors?.required}">
+          </p-dropdown>
+          <p-inputNumber mode="decimal"  inputId="locale-indian" locale="en-IN"   name="Amount2"  [(ngModel)]="criteriaUpdateAssign.Amount2" ></p-inputNumber>
+        </div>
+      </div>
+      <div class="col-12 md:col-6">
+        <label for="udf2">Reference Number(where) (Comma Separated)</label>
+        <input pInputText [(ngModel)]="criteriaUpdateAssign.ReferenceNumber" name="refno" id="refno" placeholder="Enter Reference number" 
+        >
+      </div>
+      
+      <div class="col-12 md:col-6">
+        <label for="Other2">Client (where)</label>
+        <div class="p-inputgroup  width-150px">
+        <p-dropdown [options]="sqlInOperators" [showClear]="true" [(ngModel)]="criteriaUpdateAssign.Other1" name="Other1" id="Other1" placeholder="Select Operator" required></p-dropdown>
+        <input pInputText [(ngModel)]="criteriaUpdateAssign.Udf1" name="Udf1" id="Udf1" placeholder="Enter Udf1" >
+      </div>
+    </div>
+      
+
+        <!-- Submit Button -->
+        <div class="col-12 pt-5">
+          <button pButton type="submit"  [loading]="loading" label="Update" [style.width]="'150px'"></button>
+       
+        </div>
+      </form>
+
+
+      
+      <div  *ngIf="result"  class="col-6 xl:col-6">
+        <div class="card mb-0">
+        <table>
+          <tr>
+            <th class="th">Count</th>
+            <th class="th">Amount</th>
+          </tr>
+          <tr>
+            <td class="td">{{result.Count}}</td>
+            <td class="td">{{result.Amount}}</td>
+          </tr>
+        </table>
+        </div>
+    </div>
+    
+    </div>
+  </div>

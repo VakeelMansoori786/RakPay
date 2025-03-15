@@ -1,0 +1,11 @@
+.ts {
+    padding: 5px;
+    font-size: large;
+}
+
+  
+:host ::ng-deep .invalid-row {
+    color: red !important;
+    font-size: 12px;
+    border: 1px solid red !important;
+  }

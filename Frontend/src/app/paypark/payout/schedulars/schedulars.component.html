@@ -1,0 +1,188 @@
+<p-toast key="tst" position="top-center"></p-toast>
+
+<p-splitter *ngIf="Id=='0'"   [style]="{ height: '100vh' }" layout="vertical" [panelSizes]="[40, 60]">
+    <!-- Top Row: 4 Panels (Horizontal Splitter) -->
+    <!-- Panel 1 -->
+    <ng-template pTemplate>
+        <div style="height: 100%; display: flex; align-items: center; justify-content: center;">
+          <app-webhook-log></app-webhook-log>
+        </div>
+      </ng-template>
+    <ng-template pTemplate>
+      <p-splitter layout="vertical" [panelSizes]="[50,50]" >
+        <ng-template pTemplate>
+            <p-splitter layout="horizontal" [panelSizes]="[50,50]" >
+        <ng-template pTemplate>
+          <div style="height: 100%; display: flex; align-items: center; justify-content: center;">
+            <app-popay-bell></app-popay-bell>
+          </div>
+        </ng-template>
+        <!-- Panel 3 -->
+        <ng-template pTemplate>
+            <div style="height: 100%; display: flex; align-items: center; justify-content: center;">
+              <app-popay-prefund></app-popay-prefund>
+            </div>
+          </ng-template>
+        </p-splitter>
+        </ng-template>
+      
+
+        <ng-template pTemplate>
+            <p-splitter layout="horizontal" [panelSizes]="[50,50]" >
+        <ng-template pTemplate>
+          <div style="height: 100%; display: flex; align-items: center; justify-content: center;">
+            <app-merit></app-merit>
+          </div>
+        </ng-template>
+        <!-- Panel 3 -->
+        <ng-template pTemplate>
+            <div style="height: 100%; display: flex; align-items: center; justify-content: center;">
+                <app-popay-pop1></app-popay-pop1>
+            </div>
+          </ng-template>
+        </p-splitter>
+        </ng-template>
+       
+      </p-splitter>
+    </ng-template>
+
+   
+  
+ 
+  </p-splitter>
+
+
+
+  <p-splitter *ngIf="Id=='1'"   [style]="{ height: '100vh' }" layout="vertical" [panelSizes]="[40, 60]">
+    <!-- Top Row: 4 Panels (Horizontal Splitter) -->
+    <!-- Panel 1 -->
+    <ng-template pTemplate>
+        <div style="height: 100%; display: flex; align-items: center; justify-content: center;">
+          <app-webhook-log></app-webhook-log>
+        </div>
+      </ng-template>
+    <ng-template pTemplate>
+      <p-splitter layout="vertical" [panelSizes]="[50,50]" >
+        <ng-template pTemplate>
+            <p-splitter layout="horizontal" [panelSizes]="[50,50]" >
+        <ng-template pTemplate>
+          <div style="height: 100%; display: flex; align-items: center; justify-content: center;">
+            <app-wpay></app-wpay>
+          </div>
+        </ng-template>
+        <!-- Panel 3 -->
+        <ng-template pTemplate>
+            <div style="height: 100%; display: flex; align-items: center; justify-content: center;">
+                <app-floxy-new></app-floxy-new>
+            </div>
+          </ng-template>
+        </p-splitter>
+        </ng-template>
+      
+
+        <ng-template pTemplate>
+            <p-splitter layout="horizontal" [panelSizes]="[50,50]" >
+        <ng-template pTemplate>
+          <div style="height: 100%; display: flex; align-items: center; justify-content: center;">
+            <app-popay-phonepe></app-popay-phonepe>
+          </div>
+        </ng-template>
+        <!-- Panel 3 -->
+        <ng-template pTemplate>
+            <div style="height: 100%; display: flex; align-items: center; justify-content: center;">
+                <app-tappay></app-tappay>
+            </div>
+          </ng-template>
+        </p-splitter>
+        </ng-template>
+       
+      </p-splitter>
+    </ng-template>
+
+   
+  
+ 
+  </p-splitter>
+
+<p-splitter  *ngIf="Id=='2'" [style]="{ height: '100vh' }" layout="vertical" [panelSizes]="[50, 50]">
+  <!-- Top Row: 4 Panels (Horizontal Splitter) -->
+  <ng-template pTemplate>
+    <p-splitter layout="horizontal" [panelSizes]="[25, 25, 25, 25]" [minSizes]="[10, 10, 10, 10]">
+      <!-- Panel 1 -->
+      <ng-template pTemplate>
+        <div style="height: 100%; display: flex; align-items: center; justify-content: center;">
+          <app-webhook-log></app-webhook-log>
+        </div>
+      </ng-template>
+      <!-- Panel 2 -->
+      <ng-template pTemplate>
+        <div style="height: 100%; display: flex; align-items: center; justify-content: center;">
+          <app-popay-bell></app-popay-bell>
+        </div>
+      </ng-template>
+      <!-- Panel 3 -->
+      <ng-template pTemplate>
+        <div style="height: 100%; display: flex; align-items: center; justify-content: center;">
+          <app-popay-pop1></app-popay-pop1>
+        </div>
+      </ng-template>
+      <!-- Panel 4 -->
+      <ng-template pTemplate>
+        <div style="height: 100%; display: flex; align-items: center; justify-content: center;">
+          <app-popay-phonepe></app-popay-phonepe>
+        </div>
+      </ng-template>
+    </p-splitter>
+  </ng-template>
+
+  <!-- Bottom Row: 4 Panels (Horizontal Splitter) -->
+  <ng-template pTemplate>
+    <p-splitter layout="horizontal" [panelSizes]="[25, 25, 25, 25]" [minSizes]="[10, 10, 10, 10]">
+      <!-- Panel 5 -->
+      <ng-template pTemplate>
+        <div style="height: 100%; display: flex; align-items: center; justify-content: center;">
+          <app-popay-prefund></app-popay-prefund>
+        </div>
+      </ng-template>
+      <!-- Panel 6 -->
+      <ng-template pTemplate>
+        <div style="height: 100%; display: flex; align-items: center; justify-content: center;">
+          <app-merit></app-merit>
+        </div>
+      </ng-template>
+      <!-- Panel 7 -->
+      <ng-template pTemplate>
+        <div style="height: 100%; display: flex; align-items: center; justify-content: center;">
+          <app-wpay></app-wpay>
+        </div>
+      </ng-template>
+      <!-- Panel 8 -->
+      <ng-template pTemplate>
+        <div style="height: 100%; display: flex; align-items: center; justify-content: center;">
+          <app-floxy-new></app-floxy-new>
+        </div>
+      </ng-template>
+    </p-splitter>
+  </ng-template>
+</p-splitter>
+
+
+<p-splitter *ngIf="Id === '3'" [style]="{ height: '100vh' }" layout="vertical" [panelSizes]="[50, 50]">
+  <!-- Top Panel -->
+  <ng-template pTemplate>
+    <app-tappay-status-check></app-tappay-status-check>
+  </ng-template>
+
+  <!-- Bottom Panel: Split into Two Sub-Panels -->
+  <ng-template pTemplate>
+    <p-splitter layout="horizontal" [panelSizes]="[50, 50]">
+      <ng-template pTemplate>
+        <app-popay-status-check></app-popay-status-check>
+      </ng-template>
+      <ng-template pTemplate>
+        <app-wpay-status-check></app-wpay-status-check>
+      </ng-template>
+    </p-splitter>
+  </ng-template>
+</p-splitter>
+

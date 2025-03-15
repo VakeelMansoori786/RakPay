@@ -1,0 +1,30 @@
+.max-h-96 {
+    max-height: 30rem; /* Adjust as needed */
+  }
+  .overflow-auto {
+    overflow: auto;
+  }
+  .sticky {
+    position: sticky;
+  }
+  .top-0 {
+    top: 0;
+  }
+  /* CMD Style for the List */
+.cmd-output {
+    background-color: #1e1e1e;
+    color: #00ff00; /* Green text like CMD */
+    font-family: 'Courier New', monospace;
+    padding: 15px;
+    border-radius: 5px;
+    white-space: pre-wrap;
+    overflow-x: auto;
+    width: 500px;
+  }
+  
+  /* Individual list items */
+  .cmd-output li {
+    margin-bottom: 10px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 8px;
+  }

@@ -1,0 +1,20 @@
+<div class="col-12 xl:col-12">
+
+
+    <h6>Popay PhonePe</h6>
+    <div class=" flex flex-wrap gap-2 justify-center">
+        <p-button (onClick)="startProcess()">Start</p-button>
+        <!-- <p-button *ngIf="messages.length>0 && state=='Running'" (onClick)="pauseProcess()">Pause</p-button>
+        <p-button *ngIf="messages.length>0 && state=='Paused'" (onClick)="resumeProcess()">Resume</p-button> -->
+        <p-button *ngIf="messages.length>0 && state!='Stopped'" (onClick)="stopProcess()">Stop</p-button>
+    </div>
+    <div *ngIf="messages.length>0">
+      <ul class="cmd-output">
+            <li *ngFor="let item of messages; index as i" ><span [innerHTML]="item"></span></li>
+        </ul>
+        <!-- <div class=" flex flex-wrap gap-2 justify-center">
+        <p-button (onClick)="pauseProcess()">Pause</p-button>
+        <p-button (onClick)="resumeProcess()">Resume</p-button>
+        <p-button (onClick)="stopProcess()">Stop</p-button>
+      </div> -->
+    </div></div>

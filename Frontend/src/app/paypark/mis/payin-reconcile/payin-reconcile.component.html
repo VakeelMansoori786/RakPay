@@ -1,0 +1,631 @@
+<p-toast key="tst"></p-toast>
+<div class="col-12">
+    <div class="card">
+        <h5>Payin Reconcile</h5>
+        <div class="formgroup-inline" [formGroup]="mainForm">
+            <div class="field">
+                <p-fileUpload
+                    formControlName="file"
+                    mode="basic"
+                    chooseLabel="Choose"
+                    chooseIcon="pi pi-upload"
+                    name="demo[]"
+                    accept=".xlsx,.xls,.csv"
+                    (onSelect)="onFileSelect($event)">
+                </p-fileUpload>
+            </div>  
+
+            <div class="field">
+                <label for="state">From Date</label>
+                <p-calendar 
+                    formControlName="from" 
+                    [ngClass]="{'ng-invalid ng-dirty': mainForm.controls.from.touched && mainForm.controls.from.invalid}" 
+                    dateFormat="dd/mm/yy" 
+                    [showIcon]="true" 
+                    [showOnFocus]="false" />
+            </div>  
+
+            <div class="field">
+                <label for="state">To Date</label>
+                <p-calendar 
+                    formControlName="to" 
+                    [ngClass]="{'ng-invalid ng-dirty': mainForm.controls.to.touched && mainForm.controls.to.invalid}" 
+                    dateFormat="dd/mm/yy" 
+                    [showIcon]="true" 
+                    [showOnFocus]="false" />
+            </div> 
+
+            <button pButton pRipple type="button" [loading]="loading[0]" label="Reconcile" (click)="Upload(mainForm.value)"></button>
+
+        </div>
+    </div>
+
+</div>
+<div class="col-12"  *ngIf="mainList.Counts">
+    <div class="card">
+        <h5>Counts </h5>
+        <table>
+            <tr>
+                <th class="th ts">Application Count</th>
+                <th class="th ts">Excel Count</th>
+                <th class="th ts">Total Matched</th>
+                <th class="th ts">Total Missed</th>
+                <th class="th ts">Total Mismatch Amount</th>
+            </tr>
+            <tr>
+                <td class="td ts">{{mainList.Counts.DbCount}}</td>
+                <td class="td ts">{{mainList.Counts.ExcelCount}}</td>
+                <td class="td ts">{{mainList.Counts.MatchedCount}}</td>
+                <td class="td ts">{{mainList.Counts.MissingCount}}</td>
+                <td class="td ts">{{mainList.Counts.AmountMismatchCount}}</td>
+            </tr>
+        </table>
+    </div>
+    <div class="card"  *ngIf="mainList?.Missed">
+        
+
+        
+        <p-tabView orientation="left">
+            <p-tabPanel header="Missed" class="line-height-3 m-0">
+                <h3>Total {{mainList?.Missed.length}}</h3>
+             
+
+                <p-table #dt1 [value]="mainList?.Missed"    dataKey="id"
+                [rows]="100"
+                [rowsPerPageOptions]="[10, 25, 50]"
+                [loading]="loading[0]"
+                [paginator]="true" [globalFilterFields]="['utr','excel_amount']" responsiveLayout="scroll">
+                    <ng-template pTemplate="caption">
+                        <div class="flex justify-content-between flex-column sm:flex-row">
+                            <button pButton label="Clear" class="p-button-outlined mb-2" icon="pi pi-filter-slash" (click)="clear(dt1)"></button>
+                            <button
+                              pButton
+                              label="Export to Excel"
+                              class="p-button-success"
+                              icon="pi pi-file-excel"
+                              (click)="exportToExcel(mainList?.Missed)"
+                            ></button>
+                            <span class="p-input-icon-left mb-2">
+                                <i class="pi pi-search"></i>
+                                <input pInputText type="text" #filter (input)="onGlobalFilter(dt1, $event)" placeholder="Search Keyword" class="w-full"/>
+                            </span>
+                        </div>
+                    </ng-template>
+                    
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="th">Order Id</th>
+                            <th class="th">UTR</th>
+                            <th class="th"> Amount</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-mainList >
+                        <tr *ngIf="!loading[0]">
+                            <td  class="td">
+                                {{mainList.id }}
+                            </td>
+                            <td  class="td">
+                                {{mainList.utr }}
+                            </td>
+                            <td  class="td">
+                                {{mainList.db_amount }}
+                            </td>
+                           
+                            
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <tr>
+                            <td colspan="3">No data found.</td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="loadingbody">
+                        <tr>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                        </tr>
+                        <tr>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                           
+                        </tr>  <tr>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                           
+                        </tr>  <tr>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                           
+                        </tr>  <tr>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                           
+                        </tr>  <tr>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                           
+                        </tr>  
+                    </ng-template>
+                </p-table>
+            </p-tabPanel>
+            <p-tabPanel header="Miss Match Amount" class="line-height-3 m-0">
+                <h3>Total {{mainList.Counts.AmountMismatchCount}}</h3>
+                
+                <p-table #dt2 [value]="mainList?.AmountMismatch"    dataKey="id"
+                [rows]="100"
+                [rowsPerPageOptions]="[10, 25, 50]"
+                [loading]="loading[0]"
+                [paginator]="true" [globalFilterFields]="['Utr','ExcelAmount','DbAmount']" responsiveLayout="scroll">
+                    <ng-template pTemplate="caption">
+                        <div class="flex justify-content-between flex-column sm:flex-row">
+                            <button pButton label="Clear" class="p-button-outlined mb-2" icon="pi pi-filter-slash" (click)="clear(dt2)"></button>
+                            <button
+                              pButton
+                              label="Export to Excel"
+                              class="p-button-success"
+                              icon="pi pi-file-excel"
+                              (click)="exportToExcel(mainList?.AmountMismatch)"
+                            ></button>
+                            <span class="p-input-icon-left mb-2">
+                                <i class="pi pi-search"></i>
+                                <input pInputText type="text" #filter (input)="onGlobalFilter(dt2, $event)" placeholder="Search Keyword" class="w-full"/>
+                            </span>
+                        </div>
+                    </ng-template>
+                    
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="th">UTR</th>
+                            <th class="th">Account</th>
+                            <th class="th">Type</th>
+                            <th class="th">Excel Amount</th>
+                            <th class="th">Application Amount</th>
+                            <th class="th">Diff. Amount</th>
+                            <th class="th">Comment</th>
+                            <th class="th">Reconcile</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-mainList >
+                        <tr *ngIf="!loading[0]">
+                            <td  class="td">
+                                {{mainList.utr }}
+                            </td>
+                            <td  class="td">
+                                {{mainList.account_name }}
+                            </td>
+                            <td  class="td">
+                                {{mainList.type }}
+                            </td>
+                            <td  class="td">
+                                {{mainList.credit }}
+                            </td>
+                            <td  class="td">
+                                {{mainList.db_amount }}
+                            </td>
+                            <td  class="td">
+                                {{mainList.credit-mainList.db_amount }}
+                            </td>
+                            <td [pEditableColumn]="mainList['comment']" pEditableColumnField="comment">
+                                <p-cellEditor>
+                                    <ng-template  pTemplate="input">
+                                        <input
+                                            pInputText
+                                            type="text"
+                                            [(ngModel)]="mainList['comment']"
+                                            required />
+                                    </ng-template>
+                                    <ng-template pTemplate="output">
+                                        {{mainList['comment']}}
+                                    </ng-template>
+                                </p-cellEditor>
+                            </td>
+                           <td><button pButton pRipple type="button" icon="pi pi-check" (click)="Reconcile(mainList.utr)"></button></td>
+                            
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <tr>
+                            <td colspan="3">No data found.</td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="loadingbody">
+                        <tr>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                           
+                        </tr>
+                        <tr>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                           
+                        </tr>  <tr>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                           
+                        </tr>  <tr>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                           
+                        </tr>  <tr>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                           
+                        </tr>  <tr>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                           
+                        </tr>  
+                    </ng-template>
+                </p-table>
+            </p-tabPanel>
+            <p-tabPanel header="No utr" class="line-height-3 m-0">
+                <h3>Total {{mainList.Counts.NoUTRCount}}</h3>
+                
+                <p-table #dt3 [value]="mainList?.NoUTR"    dataKey="id"
+                [rows]="100"
+                [rowsPerPageOptions]="[10, 25, 50]"
+                [loading]="loading[0]"
+                [paginator]="true" [globalFilterFields]="['account_name','credit','DbAmount']" responsiveLayout="scroll">
+                    <ng-template pTemplate="caption">
+                        <div class="flex justify-content-between flex-column sm:flex-row">
+                            <button pButton label="Clear" class="p-button-outlined mb-2" icon="pi pi-filter-slash" (click)="clear(dt3)"></button>
+                            <button
+                              pButton
+                              label="Export to Excel"
+                              class="p-button-success"
+                              icon="pi pi-file-excel"
+                              (click)="exportToExcel(mainList?.AmountMismatch)"
+                            ></button>
+                            <span class="p-input-icon-left mb-2">
+                                <i class="pi pi-search"></i>
+                                <input pInputText type="text" #filter (input)="onGlobalFilter(dt2, $event)" placeholder="Search Keyword" class="w-full"/>
+                            </span>
+                        </div>
+                    </ng-template>
+                    
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="th">UTR</th>
+                            <th class="th">Account</th>
+                            <th class="th">Type</th>
+                            <th class="th">Excel Amount</th>
+                            <th class="th">Application Amount</th>
+                            <th class="th">Diff. Amount</th>
+                            <th class="th">Comment</th>
+                            <th class="th">Reconcile</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-mainList >
+                        <tr *ngIf="!loading[0]">
+                            <td  class="td">
+                                {{mainList.utr }}
+                            </td>
+                            <td  class="td">
+                                {{mainList.account_name }}
+                            </td>
+                            <td  class="td">
+                                {{mainList.type }}
+                            </td>
+                            <td  class="td">
+                                {{mainList.credit }}
+                            </td>
+                            <td  class="td">
+                                {{mainList.db_amount }}
+                            </td>
+                            <td  class="td">
+                                {{mainList.credit-mainList.db_amount }}
+                            </td>
+                            <td [pEditableColumn]="mainList['comment']" pEditableColumnField="comment">
+                                <p-cellEditor>
+                                    <ng-template  pTemplate="input">
+                                        <input
+                                            pInputText
+                                            type="text"
+                                            [(ngModel)]="mainList['comment']"
+                                            required />
+                                    </ng-template>
+                                    <ng-template pTemplate="output">
+                                        {{mainList['comment']}}
+                                    </ng-template>
+                                </p-cellEditor>
+                            </td>
+                           <td><button pButton pRipple type="button" icon="pi pi-check" (click)="Reconcile(mainList.utr)"></button></td>
+                            
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <tr>
+                            <td colspan="3">No data found.</td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="loadingbody">
+                        <tr>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                           
+                        </tr>
+                        <tr>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                           
+                        </tr>  <tr>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                           
+                        </tr>  <tr>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                           
+                        </tr>  <tr>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                           
+                        </tr>  <tr>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                            <td><p-skeleton /></td>
+                           
+                        </tr>  
+                    </ng-template>
+                </p-table>
+            </p-tabPanel>
+            <p-tabPanel header="Duplicate in Excel" class="line-height-3 m-0">
+                <h3>Total {{ mainList?.Counts?.DuplicateCount }}</h3>
+            
+                <p-table [value]="mainList?.Duplicate" sortField="utr" sortMode="single" dataKey="utr" rowGroupMode="subheader"
+                    groupRowsBy="utr" [tableStyle]="{ 'min-width': '70rem' }">
+                    
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="th">UTR</th>
+                            <th class="th">Account</th>
+                            <th class="th">Type</th>
+                            <th class="th">Excel Amount</th>
+                            <th class="th">Application Amount</th>
+                            <th class="th">Diff. Amount</th>
+                            <th class="th">Comment</th>
+                            <th class="th">Reconcile</th>
+                        </tr>
+                    </ng-template>
+            
+                    <ng-template pTemplate="groupheader" let-mainList let-expanded="expanded">
+                        <tr>
+                            <td colspan="8">
+                                <button type="button" pButton pRipple [pRowToggler]="mainList" text rounded plain class="mr-2"
+                                    [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'">
+                                </button>
+                                <span class="font-bold ml-2">{{ mainList.utr }} (Count: {{ mainList.Count }})</span>
+                            </td>
+                        </tr>
+                    </ng-template>
+            
+                    <ng-template pTemplate="expandedrow" let-mainList>
+                        <ng-container *ngFor="let record of mainList?.Records">
+                            <tr *ngIf="!loading[0]">
+                                <td class="td">{{ record.utr }}</td>
+                                <td class="td">{{ record.account_name }}</td>
+                                <td class="td">{{ record.type }}</td>
+                                <td class="td">{{ record.credit }}</td>
+                                <td class="td">{{ record.db_amount }}</td>
+                                <td class="td">{{ record.credit - record.db_amount }}</td>
+                                <td [pEditableColumn]="record.comment" pEditableColumnField="comment">
+                                    <p-cellEditor>
+                                        <ng-template pTemplate="input">
+                                            <input pInputText type="text" [(ngModel)]="record.comment" required />
+                                        </ng-template>
+                                        <ng-template pTemplate="output">
+                                            {{ record.comment }}
+                                        </ng-template>
+                                    </p-cellEditor>
+                                </td>
+                                <td>
+                                    <button pButton pRipple type="button" icon="pi pi-check" (click)="Reconcile(record.utr)">
+                                    </button>
+                                </td>
+                            </tr>
+                        </ng-container>
+                    </ng-template>
+            
+                </p-table>
+            </p-tabPanel>
+            
+            <p-tabPanel header="Excel Error" class="line-height-3 m-0" *ngIf="mainList?.ErrorRows">
+                <h3 *ngIf="mainList?.ErrorRows">Total {{mainList.ErrorRows.length}}</h3>
+                
+                <p-table #dt2 [value]="mainList?.ErrorRows"    dataKey="id"
+                [rows]="100"
+                [rowsPerPageOptions]="[10, 25, 50]"
+                [loading]="loading[0]"
+                [paginator]="true" [globalFilterFields]="['Utr','ExcelAmount','DbAmount']" responsiveLayout="scroll">
+                    <ng-template pTemplate="caption">
+                        <div class="flex justify-content-between flex-column sm:flex-row">
+                            <button pButton label="Clear" class="p-button-outlined mb-2" icon="pi pi-filter-slash" (click)="clear(dt2)"></button>
+                            <button
+                              pButton
+                              label="Export to Excel"
+                              class="p-button-success"
+                              icon="pi pi-file-excel"
+                              (click)="exportToExcel(mainList?.AmountMismatch)"
+                            ></button>
+                            <span class="p-input-icon-left mb-2">
+                                <i class="pi pi-search"></i>
+                                <input pInputText type="text" #filter (input)="onGlobalFilter(dt2, $event)" placeholder="Search Keyword" class="w-full"/>
+                            </span>
+                        </div>
+                    </ng-template>
+                    
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="th">Error</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-mainList >
+                        <tr *ngIf="!loading[0]">
+                            <td  class="td">
+                                {{mainList }}
+                            </td>
+                           
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <tr>
+                            <td colspan="3">No data found.</td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="loadingbody">
+                        <tr>
+                            <td><p-skeleton /></td>
+                          
+                        </tr>
+                        <tr>
+                            <td><p-skeleton /></td>
+                          
+                        </tr> <tr>
+                            <td><p-skeleton /></td>
+                          
+                        </tr> <tr>
+                            <td><p-skeleton /></td>
+                          
+                        </tr> <tr>
+                            <td><p-skeleton /></td>
+                          
+                        </tr> <tr>
+                            <td><p-skeleton /></td>
+                          
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </p-tabPanel>
+           
+        </p-tabView>
+       
+          
+          
+        
+          
+      
+          
+    </div>
+    <div class="card"   *ngIf="mainList?.Reconciled">
+      
+
+        <p-table #dt3 [value]="mainList?.Reconciled"    dataKey="id"
+        [rows]="10"
+        [rowsPerPageOptions]="[10, 25, 50]"
+        [loading]="loading[0]"
+        [paginator]="true" [globalFilterFields]="['date','account_name','utr','excel_amount','db_amount','comment','type']" responsiveLayout="scroll">
+            <ng-template pTemplate="caption">
+                <div class="flex justify-content-between flex-column sm:flex-row">
+                    <button pButton label="Clear" class="p-button-outlined mb-2" icon="pi pi-filter-slash" (click)="clear(dt3)"></button>
+                    <span class="p-input-icon-left mb-2">
+                        <i class="pi pi-search"></i>
+                        <input pInputText type="text" #filter (input)="onGlobalFilter(dt3, $event)" placeholder="Search Keyword" class="w-full"/>
+                    </span>
+                </div>
+            </ng-template>
+            
+            <ng-template pTemplate="header">
+                <tr>
+                    <th class="th ts">Transaction Date</th>
+                    <th class="th ts">Account Name</th>
+                    <th class="th ts">Type</th>
+                    <th class="th ts">UTR</th>
+                    <th class="th ts">Excel Amount</th>
+                    <th class="th ts">DB Amount</th>
+                    <th class="th ts">Comment</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-mainList>
+                <tr>
+                    <td>{{mainList.date  | date:'dd/MM/yyyy'}}</td>
+                    <td>{{mainList.account_name}}</td>
+                    <td>{{mainList.type}}</td>
+                    <td>{{mainList.utr}}</td>
+                    <td>{{mainList.credit}}</td>
+                    <td>{{mainList.db_amount}}</td>
+                    <td>{{mainList.comment}}</td>
+                    
+             
+                
+                    
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="8">No data found.</td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="loadingbody">
+                <tr>
+                    <td colspan="8">Loading  data. Please wait.</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+    <div class="row" *ngIf="Id=='0'">
+
+        <div class=" flex flex-wrap gap-2 justify-center">
+            <p-button label="Save" [loading]="loading[1]" (onClick)="Save()"  size="small"  />
+            <p-button label="Reload" (onClick)="Reload()" size="small" />
+
+    </div>
+   
+</div>
+</div>

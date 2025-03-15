@@ -1,0 +1,208 @@
+<div class="col-12">
+    <div class="card">
+ 
+        <!-- UDF1 -->
+         <div class="p-fluid grid formgrid">
+        <div class="col-12 md:col-4">
+          <label for="refno">Reference Number (Comma Separated)</label>
+          <input pInputText #refno name="refno" id="refno" placeholder="Enter Reference number" 
+          >
+        </div>
+        <div class="col-12 md:col-4">
+          <label for="accountno">Account Number (Comma Separated)</label>
+          <input pInputText #accountno name="accountno" id="accountno" placeholder="Enter Account number" 
+          >
+        </div>
+        <div class="col-12 md:col-4">
+          <label for="idd">IDD (Comma Separated)</label>
+          <input pInputText #idd name="idd" id="idd" placeholder="Enter IDD" 
+          >
+        </div>
+
+
+        <!-- Submit Button -->
+        <div class="col-12 pt-5">
+          <button pButton type="submit" (click)="GetStatusByReferenceNo(refno.value,accountno.value,idd.value)"  [loading]="loading" label="submit" [style.width]="'150px'"></button>
+        </div>
+      </div>
+
+      <div class="container">
+        <div *ngIf="pendingRefList" class="col-12">
+          <div class="card">
+            <p-table
+              #dt1
+              [value]="pendingRefList"
+              [rows]="10"
+              [rowsPerPageOptions]="[10, 25, 50]"
+              [loading]="loading"
+              [paginator]="true"
+              dataKey="id"
+              responsiveLayout="scroll"
+              [globalFilterFields]="[
+          'id',
+          'reason',
+          'account_ifsc',
+          'account_number',
+          'upi_id',
+          'beneficiary_name',
+          'note',
+          'udf1',
+          'udf2',
+          'udf3',
+          'account_holder',
+          'idd',
+          'amount',
+          'charges_gst',
+          'settled_amount',
+          'txn_time',
+          'connected_banking',
+          'created_at',
+          'payment_type',
+          'bank_ref_num',
+          'reference_number',
+          'status',
+          'txn_type',
+          'cdate',
+          'payout_fee',
+          'settel_amount',
+          'process',
+          'attempt',
+          'httpCode',
+          'payout_type',
+          'account_name',
+          'showid',
+          'api_token',
+          'access',
+          'update_date'
+        ]"
+            >
+              <ng-template pTemplate="caption">
+                <div class="flex justify-content-between">
+                  <button
+                    pButton
+                    label="Clear"
+                    class="p-button-outlined"
+                    icon="pi pi-filter-slash"
+                    (click)="clear(dt3)"
+                  ></button>
+                  <button
+                  pButton
+                  label="Export to Excel"
+                  class="p-button-success"
+                  icon="pi pi-file-excel"
+                  (click)="exportToExcel()"
+                ></button>
+                  <span class="p-input-icon-left">
+                    <i class="pi pi-search"></i>
+                    <input
+                      pInputText
+                      type="text"
+                      (input)="onGlobalFilter(dt1, $event)"
+                      placeholder="Search..."
+                      class="search-input"
+                    />
+                  </span>
+                </div>
+              </ng-template>
+      
+              <ng-template pTemplate="header">
+                <tr>
+                  <th class="th">ID</th>
+                  <th class="th">Reason</th>
+                  <th class="th">Account IFSC</th>
+                  <th class="th">Account Number</th>
+                  <th class="th">UPI ID</th>
+                  <th class="th">Beneficiary Name</th>
+                  <th class="th">Note</th>
+                  <th class="th">UDF1</th>
+                  <th class="th">UDF2</th>
+                  <th class="th">UDF3</th>
+                  <th class="th">Account Holder</th>
+                  <th class="th">IDD</th>
+                  <th class="th">Amount</th>
+                  <th class="th">Charges GST</th>
+                  <th class="th">Settled Amount</th>
+                  <th class="th">Transaction Time</th>
+                  <th class="th">Connected Banking</th>
+                  <th class="th">Created At</th>
+                  <th class="th">Payment Type</th>
+                  <th class="th">Bank Ref Number</th>
+                  <th class="th">Reference Number</th>
+                  <th class="th">Status</th>
+                  <th class="th">Transaction Type</th>
+                  <th class="th">Creation Date</th>
+                  <th class="th">Payout Fee</th>
+                  <th class="th">Settle Amount</th>
+                  <th class="th">Process</th>
+                  <th class="th">Attempt</th>
+                  <th class="th">HTTP Code</th>
+                  <th class="th">Payout Type</th>
+                  <th class="th">Account Name</th>
+                  <th class="th">Show ID</th>
+                  <th class="th">API Token</th>
+                  <th class="th">Access</th>
+                  <th class="th">Update Date</th>
+                </tr>
+              </ng-template>
+      
+              <ng-template pTemplate="body" let-item>
+                <tr>
+                  <td class="td">{{ item.id }}</td>
+                  <td class="td">{{ item.reason }}</td>
+                  <td class="td">{{ item.account_ifsc }}</td>
+                  <td class="td">{{ item.account_number }}</td>
+                  <td class="td">{{ item.upi_id || 'N/A' }}</td>
+                  <td class="td">{{ item.beneficiary_name }}</td>
+                  <td class="td">{{ item.note || 'N/A' }}</td>
+                  <td class="td">{{ item.udf1 }}</td>
+                  <td class="td">{{ item.udf2 }}</td>
+                  <td class="td">{{ item.udf3 || 'N/A' }}</td>
+                  <td class="td">{{ item.account_holder || 'N/A' }}</td>
+                  <td class="td">{{ item.idd }}</td>
+                  <td class="td">{{ item.amount }}</td>
+                  <td class="td">{{ item.charges_gst || 'N/A' }}</td>
+                  <td class="td">{{ item.settled_amount }}</td>
+                  <td class="td">{{ item.txn_time || 'N/A' }}</td>
+                  <td class="td">{{ item.connected_banking || 'N/A' }}</td>
+                  <td class="td">{{ item.created_at ? (item.created_at | date: 'dd/MM/yyyy HH:mm') : 'N/A' }}</td>
+                  <td class="td">{{ item.payment_type }}</td>
+                  <td class="td">{{ item.bank_ref_num || 'N/A' }}</td>
+                  <td class="td">{{ item.reference_number }}</td>
+                  <td class="td">{{ item.status }}</td>
+                  <td class="td">{{ item.txn_type }}</td>
+                  <td class="td">{{ item.cdate ? (item.cdate | date: 'dd/MM/yyyy HH:mm') : 'N/A' }}</td>
+                  <td class="td">{{ item.payout_fee }}</td>
+                  <td class="td">{{ item.settel_amount }}</td>
+                  <td class="td">{{ item.process }}</td>
+                  <td class="td">{{ item.attempt }}</td>
+                  <td class="td">{{ item.httpCode || 'N/A' }}</td>
+                  <td class="td">{{ item.payout_type }}</td>
+                  <td class="td">{{ item.account_name }}</td>
+                  <td class="td">{{ item.showid }}</td>
+                  <td class="td">{{ item.api_token || 'N/A' }}</td>
+                  <td class="td">{{ item.access }}</td>
+                  <td class="td">{{ item.update_date || 'N/A' }}</td>
+                </tr>
+              </ng-template>
+      
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="35" class="text-center">No data found.</td>
+                </tr>
+              </ng-template>
+      
+              <ng-template pTemplate="loadingbody">
+                <tr>
+                  <td colspan="35" class="text-center">
+                    <p-skeleton *ngFor="let _ of [1, 2, 3]" width="100%"></p-skeleton>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+        </div>
+      </div>
+      
+    
+    </div>
+  </div>

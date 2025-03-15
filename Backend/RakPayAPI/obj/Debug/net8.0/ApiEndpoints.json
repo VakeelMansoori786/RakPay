@@ -1,0 +1,331 @@
+[
+  {
+    "ContainingType": "RakPayAPI.Controllers.HomeController",
+    "Method": "GetClientList",
+    "RelativePath": "api/Home/GetClientList",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RakPayAPI.Controllers.HomeController",
+    "Method": "GetDashboardData",
+    "RelativePath": "api/Home/GetDashboardData",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "client",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "pg",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "pgaccount",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "buttonId",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RakPayAPI.Controllers.HomeController",
+    "Method": "GetDashboardPayout",
+    "RelativePath": "api/Home/GetDashboardPayout",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "client",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "pg",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "pgaccount",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "buttonId",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RakPayAPI.Controllers.HomeController",
+    "Method": "GetDashboardTransaction",
+    "RelativePath": "api/Home/GetDashboardTransaction",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "client",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "pg",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "pgaccount",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "buttonId",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RakPayAPI.Controllers.HomeController",
+    "Method": "GetDashboardTransactionDetail",
+    "RelativePath": "api/Home/GetDashboardTransactionDetail",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "client",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "pg",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "pgaccount",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "buttonId",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RakPayAPI.Controllers.HomeController",
+    "Method": "GetPayinReport",
+    "RelativePath": "api/Home/GetPayinReport",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "pg",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "pgaccount",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RakPayAPI.Controllers.HomeController",
+    "Method": "GetPayoutBalanceForDashboard",
+    "RelativePath": "api/Home/GetPayoutBalanceForDashboard",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "client",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RakPayAPI.Controllers.HomeController",
+    "Method": "GetPGAccount",
+    "RelativePath": "api/Home/GetPGAccount",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "pgname",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RakPayAPI.Controllers.HomeController",
+    "Method": "GetPGAccountList",
+    "RelativePath": "api/Home/GetPGAccountList",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RakPayAPI.Controllers.HomeController",
+    "Method": "GetRushReport",
+    "RelativePath": "api/Home/GetRushReport",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "reporttype",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RakPayAPI.Controllers.HomeController",
+    "Method": "GetSuccssCalCulateReport",
+    "RelativePath": "api/Home/GetSuccssCalCulateReport",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RakPayAPI.Controllers.HomeController",
+    "Method": "GetSuccssCalCulateReportByPg",
+    "RelativePath": "api/Home/GetSuccssCalCulateReportByPg",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "obj",
+        "Type": "RakPayAPI.Models.SuccessCalculateReportRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RakPayAPI.Controllers.HomeController",
+    "Method": "LoadChartData",
+    "RelativePath": "api/Home/LoadChartData",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "pg",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "client",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RakPayAPI.Controllers.HomeController",
+    "Method": "LoadSuccessChartData",
+    "RelativePath": "api/Home/LoadSuccessChartData",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "client",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RakPayAPI.Controllers.UserController",
+    "Method": "ChangePassword",
+    "RelativePath": "api/User/ChangePassword",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "model",
+        "Type": "JWTAuthenticationManager.Models.AuthRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RakPayAPI.Controllers.UserController",
+    "Method": "EncryptDecrypt",
+    "RelativePath": "api/User/EncryptDecrypt",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "value",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "type",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RakPayAPI.Controllers.UserController",
+    "Method": "Login",
+    "RelativePath": "api/User/login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "login",
+        "Type": "JWTAuthenticationManager.Models.AuthRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

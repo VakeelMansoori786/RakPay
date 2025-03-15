@@ -1,0 +1,114 @@
+<p-toast key="tst" position="top-center"></p-toast>
+<div class="col-12">
+    <div class="card">
+      <form (ngSubmit)="GetPayoutCount()" class="p-fluid grid formgrid" #payoutForm="ngForm">
+        <!-- UDF1 -->
+        <div class="col-12 md:col-3">
+          <label for="Udf1">UDF2 (Comma Separated)<span style="color: red;">*</span></label>
+          <input pInputText [(ngModel)]="criteria.Udf2" name="Udf2" id="Udf2" placeholder="Enter UDF2 values" required
+          [ngClass]="{'ng-invalid ng-dirty': payoutForm.submitted && payoutForm.controls['Udf2']?.errors?.required}"
+          >
+        </div>
+
+        <!-- Status -->
+        <div class="col-12 md:col-3">
+          <label for="Status">Status<span style="color: red;">*</span></label>
+          <input pInputText [(ngModel)]="criteria.Status" name="Status" id="Status" placeholder="Enter Status" required
+          [ngClass]="{'ng-invalid ng-dirty': payoutForm.submitted && payoutForm.controls['Status']?.errors?.required}">
+        </div>
+
+        <!-- UDF2 -->
+        <div class="col-12 md:col-3">
+          <label for="Udf1">Client (Comma Separated)</label>
+          <input pInputText [(ngModel)]="criteria.Udf1" name="Udf1" id="Udf1" placeholder="Enter Client values">
+        </div>
+
+        <!-- Account IFSC -->
+        <div class="col-12 md:col-3">
+          <label for="AccountIfsc">Account IFSC</label>
+          <div class="p-inputgroup  width-150px">
+            <p-dropdown [options]="sqlLikeOperators" [(ngModel)]="criteria.AccountIfscOperator" name="AccountIfscOperator" id="AccountIfscOperator" [showClear]="true" placeholder="Select Operator" ></p-dropdown>
+            <input pInputText [(ngModel)]="criteria.AccountIfsc" name="AccountIfsc" id="AccountIfsc" placeholder="Enter Account IFSC" required>
+          </div>
+        </div>
+
+        <!-- Min Amount -->
+        <div class="col-12 md:col-3">
+          <label for="Amount1">Amount</label>
+          <div class="p-inputgroup width-150px">
+            <p-dropdown [options]="sqlOperators" [(ngModel)]="criteria.Amount1Operator" [showClear]="true" name="Amount1Operator" id="Amount1Operator" placeholder="Enter Amount" 
+                      >
+            </p-dropdown>
+            <p-inputNumber mode="decimal"  inputId="locale-indian" locale="en-IN"  [(ngModel)]="criteria.Amount1" name="Amount1">
+            </p-inputNumber>
+      
+            <!-- <p-inputnumber inputId="integeronly" [(ngModel)]="criteria.Amount1" name="Amount1" id="Amount1" placeholder="Enter Amount"></p-inputNumber> -->
+          </div>
+        </div>
+        <!-- Max Amount -->
+        <div class="col-12 md:col-3">
+          <label for="Amount1">Amount </label>
+          <div class="p-inputgroup width-150px">
+            <p-dropdown [options]="sqlOperators" [(ngModel)]="criteria.Amount2Operator"  [showClear]="true" name="Amount2Operator" id="Amount2Operator" placeholder="Enter Amount" 
+                        [ngClass]="{'ng-invalid ng-dirty': payoutForm.submitted && payoutForm.controls['Amount2Operator']?.errors?.required}">
+            </p-dropdown>
+            <p-inputNumber mode="decimal"  [(ngModel)]="criteria.Amount2"  inputId="locale-indian" locale="en-IN"   [(ngModel)]="criteria.Amount2" name="Amount1"></p-inputNumber>
+          </div>
+        </div>
+
+        <!-- Reference Number -->
+        <div class="col-12 md:col-3">
+          <label for="ReferenceNumber">Reference Number (Comma Separated)</label>
+          <input pInputText [(ngModel)]="criteria.ReferenceNumber" name="ReferenceNumber" id="ReferenceNumber" placeholder="Enter Reference Numbers">
+        </div>
+
+        <!-- Min Name Length -->
+        <div class="col-12 md:col-3">
+          <label for="MinNameLength">Min Name Length</label>
+          <input pInputText type="number" [(ngModel)]="criteria.MinNameLength" name="MinNameLength" id="MinNameLength" placeholder="Enter Minimum Name Length">
+        </div>
+
+        <!-- Max Name Length -->
+        <div class="col-12 md:col-3">
+          <label for="MaxNameLength">Max Name Length</label>
+          <input pInputText type="number" [(ngModel)]="criteria.MaxNameLength" name="MaxNameLength" id="MaxNameLength" placeholder="Enter Maximum Name Length">
+        </div>
+
+        <!-- Cumulative Amount -->
+        <div class="col-12 md:col-3">
+          <label for="CumulativeAmountOperator">Cumulative Amount<span style="color: red;">*</span></label>
+          <div class="p-inputgroup width-150px">
+            <p-dropdown [options]="sqlOperators" [(ngModel)]="criteria.CumulativeAmountOperator" name="CumulativeAmountOperator" id="CumulativeAmountOperator" placeholder="Select Operator" 
+                      [ngClass]="{'ng-invalid ng-dirty': payoutForm.submitted && payoutForm.controls['CumulativeAmountOperator']?.errors?.required}"  [showClear]="true" >
+            </p-dropdown>
+                  <p-inputNumber inputId="locale-indian" locale="en-IN" mode="decimal"  [(ngModel)]="criteria.CumulativeAmount" name="CumulativeAmount"  
+                  [ngClass]="{'ng-invalid ng-dirty': payoutForm.submitted && payoutForm.controls['CumulativeAmount']?.errors?.required}" required > </p-inputNumber>
+
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="col-12 pt-5">
+          <button pButton type="submit"  [loading]="loading" label="Get Count" [style.width]="'150px'"></button>
+       
+        </div>
+      </form>
+
+
+      <div  *ngIf="result"  class="col-6 xl:col-6">
+        <div class="card mb-0">
+        <table>
+          <tr>
+            <th class="th">Count</th>
+            <th class="th">Amount</th>
+          </tr>
+          <tr>
+            <td class="td">{{result.Count}}</td>
+            <td class="td">{{result.Amount}}</td>
+          </tr>
+        </table>
+        </div>
+    </div>
+     
+    </div>
+  </div>

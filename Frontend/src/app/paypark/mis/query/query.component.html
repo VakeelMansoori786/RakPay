@@ -1,0 +1,38 @@
+<p-toast key="tst"></p-toast>
+<div class="grid">
+    <div class="col-12 xl:col-12">
+        <div class="card">
+            <div class="editor-container" #editorContainer></div>
+
+<p-button label="Run" [loading]="loading" (onClick)="runQuery()"  size="small"  />
+        </div>
+    
+        <div *ngIf="mainList && error==''" class="col-12 xl:col-12">
+            <p-button label="Export to Excel" icon="pi pi-file-excel" (onClick)="exportToExcel()" size="small"></p-button>
+
+            <hot-table
+            [data]="mainList"
+            [colHeaders]="true"
+            [rowHeaders]="true"
+            [copyPaste]="true"
+            height="auto"
+            licenseKey="non-commercial-and-evaluation"
+            >
+              <hot-column
+                *ngFor="let column of columns"
+                [data]="column.name"
+                [readOnly]="true"
+                [title]="column.name"
+                [width]="column.width"
+              >
+              </hot-column>
+            </hot-table>
+          </div>
+          <div *ngIf="error!=''"  class="col-12 xl:col-12">
+            <h2 style="color: red;">{{error}}</h2>
+          </div>
+          
+          
+          
+     
+    </div>

@@ -1,0 +1,168 @@
+<div class="col-12">
+    <div class="card">
+ 
+        <!-- UDF1 -->
+         <div class="p-fluid grid formgrid">
+        <div class="col-12 md:col-12">
+          <label for="orderno">UTR (Comma Separated)</label>
+          <input pInputText #utr name="utr" id="utr" placeholder="Enter UTR" 
+          >
+        </div>
+      
+
+
+        <!-- Submit Button -->
+        <div class="col-12 pt-5">
+          <button pButton type="submit" (click)="GetMasterTransaction(utr.value)"  [loading]="loading" label="submit" [style.width]="'150px'"></button>
+        </div>
+      </div>
+
+      <div class="container">
+        <div *ngIf="mainList" class="col-12">
+          <div class="card">
+            <p-table
+              #dt
+              [value]="mainList"
+              [rows]="10"
+              [rowsPerPageOptions]="[10, 25, 50]"
+              [loading]="loading"
+              [paginator]="true"
+              dataKey="id"
+              responsiveLayout="scroll"
+              [globalFilterFields]="[
+                'id',
+                'order_id',
+                'amount',
+                'txn_date',
+                'txn_time',
+                'utr',
+                'status',
+                'resp_message',
+                'client',
+                'me_id',
+                'PG',
+                'process',
+                'cdate',
+                'txn_datetime',
+                'failure_time',
+                'pay_mode',
+                'attempt',
+                'httpCode',
+                'Associate_Fee',
+                'PG_Fee',
+                'settel_amount',
+                'reason',
+                'account_name',
+                'update_date'
+              ]"
+            >
+              <ng-template pTemplate="caption">
+                <div class="flex justify-content-between">
+                  <button
+                    pButton
+                    label="Clear"
+                    class="p-button-outlined"
+                    icon="pi pi-filter-slash"
+                    (click)="clear(dt)"
+                  ></button>
+                  <button
+                    pButton
+                    label="Export to Excel"
+                    class="p-button-success"
+                    icon="pi pi-file-excel"
+                    (click)="exportToExcel()"
+                  ></button>
+                  <span class="p-input-icon-left">
+                    <i class="pi pi-search"></i>
+                    <input
+                      pInputText
+                      type="text"
+                      (input)="onGlobalFilter(dt, $event)"
+                      placeholder="Search..."
+                      class="search-input"
+                    />
+                  </span>
+                </div>
+              </ng-template>
+      
+              <ng-template pTemplate="header">
+                <tr>
+                  <th class="th">ID</th>
+                  <th class="th">Order ID</th>
+                  <th class="th">Amount</th>
+                  <th class="th">Transaction Date</th>
+                  <th class="th">Transaction Time</th>
+                  <th class="th">UTR</th>
+                  <th class="th">Status</th>
+                  <th class="th">Response Message</th>
+                  <th class="th">Client</th>
+                  <th class="th">ME ID</th>
+                  <th class="th">PG</th>
+                  <th class="th">Process</th>
+                  <th class="th">Created Date</th>
+                  <th class="th">Transaction Datetime</th>
+                  <th class="th">Failure Time</th>
+                  <th class="th">Pay Mode</th>
+                  <th class="th">Attempt</th>
+                  <th class="th">HTTP Code</th>
+                  <th class="th">Associate Fee</th>
+                  <th class="th">PG Fee</th>
+                  <th class="th">Settle Amount</th>
+                  <th class="th">Reason</th>
+                  <th class="th">Account Name</th>
+                  <th class="th">Update Date</th>
+                </tr>
+              </ng-template>
+      
+              <ng-template pTemplate="body" let-item>
+                <tr>
+                  <td class="td">{{ item.id }}</td>
+                  <td class="td">{{ item.order_id }}</td>
+                  <td class="td">{{ item.amount }}</td>
+                  <td class="td">{{ item.txn_date || 'N/A' }}</td>
+                  <td class="td">{{ item.txn_time }}</td>
+                  <td class="td">{{ item.utr }}</td>
+                  <td class="td">{{ item.status }}</td>
+                  <td class="td">{{ item.resp_message || 'N/A' }}</td>
+                  <td class="td">{{ item.client }}</td>
+                  <td class="td">{{ item.me_id || 'N/A' }}</td>
+                  <td class="td">{{ item.PG }}</td>
+                  <td class="td">{{ item.process }}</td>
+                  <td class="td">{{ item.cdate ? (item.cdate | date: 'dd/MM/yyyy HH:mm') : 'N/A' }}</td>
+                  <td class="td">{{ item.txn_datetime || 'N/A' }}</td>
+                  <td class="td">{{ item.failure_time || 'N/A' }}</td>
+                  <td class="td">{{ item.pay_mode }}</td>
+                  <td class="td">{{ item.attempt }}</td>
+                  <td class="td">{{ item.httpCode }}</td>
+                  <td class="td">{{ item.Associate_Fee }}</td>
+                  <td class="td">{{ item.PG_Fee }}</td>
+                  <td class="td">{{ item.settel_amount }}</td>
+                  <td class="td">{{ item.reason }}</td>
+                  <td class="td">{{ item.account_name }}</td>
+                  <td class="td">{{ item.update_date ? (item.update_date | date: 'dd/MM/yyyy HH:mm') : 'N/A' }}</td>
+                </tr>
+              </ng-template>
+      
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="24" class="text-center">No data found.</td>
+                </tr>
+              </ng-template>
+      
+              <ng-template pTemplate="loadingbody">
+                <tr>
+                  <td colspan="24" class="text-center">
+                    <p-skeleton *ngFor="let _ of [1, 2, 3]" width="100%"></p-skeleton>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+        </div>
+      </div>
+      
+      
+      
+    
+    </div>
+  </div>

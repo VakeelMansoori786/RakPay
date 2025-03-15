@@ -1,0 +1,43 @@
+<p-toast key="tst" position="top-center"></p-toast>
+<div class="grid">
+    <div class="col-12 xl:col-12">
+        <div class="card">
+            <h5>Report</h5>
+            <div class="p-fluid p-formgrid grid">
+                
+                <div class="col-12 md:col-4 lg:col-4">
+                    <label htmlFor="state">From Date</label>
+                    <p-calendar [(ngModel)]="from_date"  [showTime]="true" 
+                     dateFormat="dd/mm/yy" [showIcon]="true"   />
+                 </div>
+                 <div class="col-12 md:col-4 lg:col-4">
+                     <label htmlFor="state">To Date</label>
+                     <p-calendar [(ngModel)]="to_date"  [showTime]="true" 
+                      dateFormat="dd/mm/yy" [showIcon]="true"   />
+                  </div>
+            <div class="col-12 md:col-4 lg:col-4">
+                <label htmlFor="pgName">Client</label>
+                        <p-dropdown 
+                                [(ngModel)]="client" 
+                                [options]="clientList"
+                                optionLabel="text"
+                                optionName="value"
+                                placeholder="Select a Client"
+                                [filter]="true"
+                    filterBy="value" 
+                                 />
+            </div>
+            <div class="col-12 md:col-2 lg:col-3"><p-button class="pl-2" label="Transactions" rounded="true" icon="pi pi-refresh"   /></div>
+            <div class="col-12 md:col-2 lg:col-3"> <p-button class="pl-2" label="OldPayIn_before_30_Oct24" rounded="true" icon="pi pi-refresh"   /> </div>
+            <div class="col-12 md:col-2 lg:col-3"> <p-button class="pl-2" label="Withdrawals" rounded="true" icon="pi pi-refresh"   /> </div>
+            <div class="col-12 md:col-2 lg:col-3"> <p-button class="pl-2" label="OldWithdrawals_before_30_Oct24" rounded="true" icon="pi pi-refresh"   /> </div>
+            
+            
+            
+       
+       
+            </div>
+            
+        </div>
+        </div>
+    </div>

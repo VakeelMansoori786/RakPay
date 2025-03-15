@@ -1,0 +1,382 @@
+<p-toast key="tst" position="top-center"></p-toast>
+<div class="grid">
+    <div class="col-12 lg:col-6 xl:col-3" style="padding-top: 0px;padding-bottom: 0px;">
+        <div class="card shadow-lg border-round transition-all hover:shadow-2xl" style="padding: 10px; margin: 5px 0;">
+            <div *ngIf="loading[0]" class="flex justify-content-between mb-2">
+                <div class="p-skeleton" style="width: 150px; height: 1.5rem;"></div>
+                <p-skeleton size="4rem" styleClass="mr-2" />
+            </div>
+            <div *ngIf="!loading[0]">
+                <div class="flex justify-content-between mb-2">
+                    <div>
+                        <span class="block text-600 font-semibold mb-2">Transaction Count</span>
+                        <div class="text-900 font-bold text-3xl">{{trans_count}}</div>
+                    </div>
+                    <div class="flex align-items-center justify-content-center bg-green-200 border-round p-2 hover:bg-green-300 transition-all">
+                        <i class="pi pi-chart-line text-green-600 text-3xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 lg:col-6 xl:col-3" style="padding-top: 0px;padding-bottom: 0px;">
+        <div class="card shadow-lg border-round transition-all hover:shadow-2xl" style="padding: 10px; margin: 5px 0;">
+            <div *ngIf="loading[0]" class="flex justify-content-between mb-2">
+                <div class="p-skeleton" style="width: 150px; height: 1.5rem;"></div>
+                <p-skeleton size="4rem" styleClass="mr-2" />
+            </div>
+            <div *ngIf="!loading[0]">
+                <div class="flex justify-content-between mb-2">
+                    <div>
+                        <span class="block text-600 font-semibold mb-2">Transaction Amount</span>
+                        <div class="text-900 font-bold text-3xl">INR {{trans_amount}}</div>
+                    </div>
+                    <div class="flex align-items-center justify-content-center bg-teal-200 border-round p-2 hover:bg-teal-300 transition-all">
+                        <i class="pi pi-wallet text-teal-600 text-3xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 lg:col-6 xl:col-3" style="padding-top: 0px;padding-bottom: 0px;">
+        <div class="card shadow-lg border-round transition-all hover:shadow-2xl" style="padding: 10px; margin: 5px 0;">
+            <div *ngIf="loading[0]" class="flex justify-content-between mb-2">
+                <div class="p-skeleton" style="width: 150px; height: 1.5rem;"></div>
+                <p-skeleton size="4rem" styleClass="mr-2" />
+            </div>
+            <div *ngIf="!loading[0]">
+                <div class="flex justify-content-between mb-2">
+                    <div>
+                        <span class="block text-600 font-semibold mb-2">Withdrawal Count</span>
+                        <div class="text-900 font-bold text-3xl">{{payout_count}}</div>
+                    </div>
+                    <div class="flex align-items-center justify-content-center bg-red-200 border-round p-2 hover:bg-red-300 transition-all">
+                        <i class="pi pi-arrow-down text-red-600 text-3xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 lg:col-6 xl:col-3" style="padding-top: 0px;padding-bottom: 0px;">
+        <div class="card shadow-lg border-round transition-all hover:shadow-2xl" style="padding: 10px; margin: 5px 0;">
+            <div *ngIf="loading[0]" class="flex justify-content-between mb-2">
+                <div class="p-skeleton" style="width: 150px; height: 1.5rem;"></div>
+                <p-skeleton size="4rem" styleClass="mr-2" />
+            </div>
+            <div *ngIf="!loading[0]">
+                <div class="flex justify-content-between mb-2">
+                    <div>
+                        <span class="block text-600 font-semibold mb-2">Withdrawal Amount</span>
+                        <div class="text-900 font-bold text-3xl">INR {{payout_amount}}</div>
+                    </div>
+                    <div class="flex align-items-center justify-content-center bg-blue-200 border-round p-2 hover:bg-blue-300 transition-all">
+                        <i class="pi pi-credit-card text-blue-600 text-3xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 lg:col-6 xl:col-4"  style="padding-top: 0px;padding-bottom: 0px;" *ngIf="isRakUser=='1'">
+        <div class="card shadow-lg border-round transition-all hover:shadow-2xl" style="padding: 10px; margin: 5px 0;">
+            <div *ngIf="loading[4]" class="flex justify-content-between mb-2">
+                <div class="p-skeleton" style="width: 150px; height: 1.5rem;"></div>
+                <p-skeleton size="4rem" styleClass="mr-2" />
+            </div>
+            <div *ngIf="!loading[4]">
+                <div class="flex justify-content-between mb-2">
+                    <div>
+                        <span class="block text-600 font-semibold mb-2">Payout Balance</span>
+                        <div class="text-900 font-bold text-3xl">INR {{payoutCard.PayoutBalance}}</div>
+                    </div>
+                    <div class="flex align-items-center justify-content-center bg-yellow-200 border-round p-2 hover:bg-yellow-300 transition-all">
+                        <i class="pi pi-money-bill text-yellow-600 text-3xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 lg:col-6 xl:col-4" style="padding-top: 0px;padding-bottom: 0px;" *ngIf="isRakUser=='1'">
+        <div class="card shadow-lg border-round transition-all hover:shadow-2xl" style="padding: 10px; margin: 5px 0;">
+            <div *ngIf="loading[4]" class="flex justify-content-between mb-2">
+                <div class="p-skeleton" style="width: 150px; height: 1.5rem;"></div>
+                <p-skeleton size="4rem" styleClass="mr-2" />
+            </div>
+            <div *ngIf="!loading[4]">
+                <div class="flex justify-content-between mb-2">
+                    <div>
+                        <span class="block text-600 font-semibold mb-2">Payout Account Balance</span>
+                        <div class="text-900 font-bold text-3xl">INR {{payoutCard.PayoutAccountBalance}}</div>
+                    </div>
+                    <div class="flex align-items-center justify-content-center bg-pink-200 border-round p-2 hover:bg-pink-300 transition-all">
+                        <i class="pi pi-shopping-cart text-pink-600 text-3xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 lg:col-6 xl:col-4" style="padding-top: 0px;padding-bottom: 0px;" *ngIf="isRakUser=='1'">
+        <div class="card shadow-lg border-round transition-all hover:shadow-2xl" style="padding: 10px; margin: 5px 0;">
+            <div *ngIf="loading[4]" class="flex justify-content-between mb-2">
+                <div class="p-skeleton" style="width: 150px; height: 1.5rem;"></div>
+                <p-skeleton size="4rem" styleClass="mr-2" />
+            </div>
+            <div *ngIf="!loading[4]">
+                <div class="flex justify-content-between mb-2">
+                    <div>
+                        <span class="block text-600 font-semibold mb-2">Payout Available Balance</span>
+                        <div class="text-900 font-bold text-3xl">INR {{payoutCard.AvailableBalance}}</div>
+                    </div>
+                    <div class="flex align-items-center justify-content-center bg-indigo-200 border-round p-2 hover:bg-indigo-300 transition-all">
+                        <i class="pi pi-check-circle text-indigo-600 text-3xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+  
+    <div class="col-12 xl:col-8">
+        <div class="card shadow-xl border-round ">
+            <div class="p-fluid p-formgrid grid" *ngIf="(userType=='SuperAdmin' || userType=='Admin' || userType=='Multi Client')">
+                
+                <div class="col-12 md:col-4 lg:col-4" *ngIf="(userType=='SuperAdmin' || userType=='Admin')">
+                    <label for="pg" class="font-semibold text-lg">Gateway</label>
+                    <p-dropdown [(ngModel)]="pg" [options]="gatewayList" optionLabel="Text" optionName="Value" placeholder="Select a Gateway" (onChange)="GetPGAccount()" [filter]="true" filterBy="Value"></p-dropdown>
+                </div>
+    
+                <div class="col-12 md:col-4 lg:col-4" *ngIf="pgAccountList.length > 0 && (userType=='SuperAdmin' || userType=='Admin')">
+                    <label for="pgaccount" class="font-semibold text-lg">Account</label>
+                    <p-dropdown [(ngModel)]="pgaccount" [options]="pgAccountList" optionLabel="Text" optionName="Value" placeholder="Select an Account" (onChange)="GetDashboardData()" [filter]="true" filterBy="Value"></p-dropdown>
+                </div>
+    
+                <div class="col-12 md:col-4 lg:col-4">
+                    <label for="pgName" class="font-semibold text-lg">Client</label>
+                    <p-dropdown [(ngModel)]="client" [options]="clientList" optionLabel="Text" optionName="Value" (onChange)="GetDashboardData()" placeholder="Select a Client" [filter]="true" filterBy="Value"></p-dropdown>
+                </div>
+    
+                <div class="col-12 md:col-4 lg:col-4">
+                    <div class="flex flex-wrap gap-3 justify-start" style="padding-top: 20px;">
+                        <p-button title="Refresh" (onClick)="GetDashboardData()" icon="pi pi-sync" size="small" class="p-button-outlined"></p-button>
+                        <p-button *ngIf="(userType=='SuperAdmin' || userType=='Admin')" title="Payout" [loading]="loading[2]" (onClick)="GetPayoutBalanceForDashboard()" icon="pi pi-wallet" size="small" class="p-button-outlined"></p-button>
+                        <p-button *ngIf="(userType=='Admin')" title="Load Chart" icon="pi pi-chart-line" (onClick)="LoadChartData()" size="small" class="p-button-outlined"></p-button>
+                        <p-button *ngIf="(userType=='Admin')" title="Load SR Chart" icon="pi pi-chart-pie" (onClick)="LoadSuccessChartData()" size="small" class="p-button-outlined"></p-button>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="p-fluid p-formgrid grid" *ngIf="!(userType=='SuperAdmin' || userType=='Admin' || userType=='Multi Client')">
+           
+             
+                <div class="col-12">
+                    <div class="flex flex-wrap gap-3 justify-start">
+                        <p-button label="UPI Transaction" (onClick)="GetButtonId('UPI Transaction')" icon="pi pi-credit-card" class="p-button-outlined"></p-button>
+                        <p-button label="Manual Transaction" (onClick)="GetButtonId('Manual Transaction')" icon="pi pi-pencil" class="p-button-outlined"></p-button>
+                        <p-button label="AddOn Deposit" (onClick)="GetButtonId('AddOn Deposit')" icon="pi pi-plus" class="p-button-outlined"></p-button>
+                        <p-button label="All Transaction" (onClick)="GetButtonId('All Transaction')" icon="pi pi-th-large" class="p-button-outlined"></p-button>
+                        <p-button label="Refresh" (onClick)="RefereshAll()" icon="pi pi-sync" class="p-button-outlined"></p-button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 xl:col-4">
+        <div class="card shadow-xl border-round " *ngIf="(userType=='SuperAdmin' || userType=='Admin')">
+            <h5 class="text-center font-bold text-xl ">Reports</h5>
+            <div class="flex flex-wrap gap-3 justify-center">
+                <p-button label="PayIn" (onClick)="PayInReport()" icon="pi pi-credit-card" size="small" class="p-button-outlined"></p-button>
+                <p-button label="Rush" (onClick)="RushReport()" icon="pi pi-fast-forward" size="small" class="p-button-outlined"></p-button>
+                <p-button label="Today's Success" (onClick)="SuccessReport()" icon="pi pi-check" size="small" class="p-button-outlined"></p-button>
+            </div>
+        </div>
+    </div>
+    
+  
+    
+    
+
+    <div class="col-12 xl:col-12 shadow-xl border-round">
+   
+        <p-table #dt1 [value]="mainList"    dataKey="id"
+        [rows]="100"
+        [rowsPerPageOptions]="[10, 25, 50]"
+        [loading]="loading[1]" showGridlines
+        [paginator]="true" [globalFilterFields]="['cdate','order_id','amount','pG_Fee','settel_amount','utr','status','pg','account_name','client','pay_mode','reason']" responsiveLayout="scroll">
+            <ng-template pTemplate="caption">
+                <div class="flex justify-content-between flex-column sm:flex-row">
+                    <button pButton label="Clear" class="p-button-outlined mb-2" icon="pi pi-filter-slash" (click)="clear(dt1)"></button>
+                  
+                    <span class="p-input-icon-left mb-2">
+                        <i class="pi pi-search"></i>
+                        <input pInputText type="Text" #filter (input)="onGlobalFilter(dt1, $event)" placeholder="Search Keyword" class="w-full"/>
+                    </span>
+                </div>
+            </ng-template>
+            
+            <ng-template pTemplate="header">
+                <tr>
+                    <th class="th">Txn Date</th>
+                    <th class="th">Wallet Order ID</th>
+                    <th class="th">Txn Amount</th>
+                    <th class="th" *ngIf="(userType=='SuperAdmin' || userType=='Admin' || userType=='User')">Fees</th>
+                    <th class="th" *ngIf="(userType=='SuperAdmin' || userType=='Admin' || userType=='User')">Settl. Amount</th>
+                    <th class="th">UTR</th>
+                    <th class="th">Status</th>
+                    <th class="th"  *ngIf="(userType=='SuperAdmin' || userType=='Admin')">PG</th>
+                    <th class="th"  *ngIf="(userType=='SuperAdmin' || userType=='Admin')">Client</th>
+                    <th class="th"  *ngIf="(userType=='SuperAdmin' || userType=='Admin')">Mode</th>
+                    <th class="th" *ngIf="(userType=='SuperAdmin' || userType=='Admin')">Reason</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-mainList>
+                <tr [ngClass]="(mainList.status === 'COMPLETED' || mainList.status === 'Successful' || mainList.status === 'SUCCESS') ? 'text-success' : 'text-danger'">
+                    <td  class="td">
+                        {{mainList.cdate  }}
+                    </td>
+                    <td  class="td">
+                        {{mainList.order_id}}
+                    </td>
+                    <td  class="td">
+                        ₹ {{mainList.amount}}
+                    </td>
+                    <td  class="td"  *ngIf="(userType=='SuperAdmin' || userType=='Admin' || userType=='User')">
+                        -₹   {{mainList.PG_Fee}}
+                    </td>
+                    <td  class="td"  *ngIf="(userType=='SuperAdmin' || userType=='Admin' || userType=='User')">
+                        ₹  {{mainList.settel_amount}}
+                    </td>
+                    <td  class="td">
+                        {{mainList.utr}}
+                    </td>
+                    <td  class="td">
+                     
+                        <p-tag [value]="mainList.status" [severity]="(mainList.status=='COMPLETED' ||mainList.status=='SUCCESS' ||mainList.status=='Successful')?'success':'danger'" />
+                    </td>
+                    <td  class="td" *ngIf="(userType=='SuperAdmin' || userType=='Admin')">{{mainList.PG}} ({{mainList.account_name}})</td>
+                    <td  class="td" *ngIf="(userType=='SuperAdmin' || userType=='Admin')">
+                        {{mainList.client}}
+                    </td>
+                    <td  class="td"  *ngIf="(userType=='SuperAdmin' || userType=='Admin')">
+                        {{mainList.pay_mode}}
+                    </td>
+                    
+                <td  class="td"  *ngIf="(userType=='SuperAdmin' || userType=='Admin')">	
+                    {{mainList.reason}}
+                </td>
+                
+                    
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="8">No data found.</td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="loadingbody" *ngIf="loading[1]">
+                <tr *ngFor="let a of [0,1,2,3,4,5,6,7,8,9,11,12,13,14]"> 
+                    <td *ngIf="(userType=='SuperAdmin' || userType=='Admin')"><p-skeleton /></td>
+                    <td *ngIf="(userType=='SuperAdmin' || userType=='Admin')"><p-skeleton /></td>
+                    <td *ngIf="(userType=='SuperAdmin' || userType=='Admin')"><p-skeleton /></td>
+                    <td *ngIf="(userType=='SuperAdmin' || userType=='Admin')"><p-skeleton /></td>
+                    <td *ngIf="(userType=='SuperAdmin' || userType=='Admin' || userType=='User')"><p-skeleton /></td>
+                    <td *ngIf="(userType=='SuperAdmin' || userType=='Admin' || userType=='User')"><p-skeleton /></td>
+                    <td><p-skeleton /></td>
+                    <td><p-skeleton /></td>
+                    <td><p-skeleton /></td>
+                    <td><p-skeleton /></td>
+                    <td><p-skeleton /></td>
+                </tr>
+               
+            </ng-template>
+        </p-table>
+     
+    </div>
+</div>
+<p-dialog header="Payout Balance" [modal]="true" [(visible)]="visible" [style]="{ width: '80rem' }">
+   <div class="flex">
+    <div class="col-12 lg:col-6 xl:col-4" *ngIf="!loading[2]">
+        
+        <div class="card mb-0  l-bg-1">
+            <div class="flex justify-content-between mb-3">
+                <div>
+                    <h3 style="color: #fff" class="mb-2" >₹ {{payoutCard.PayoutBalance}}</h3>
+                    <h6 style="color: #fff"  class="card-title mb-0" >Payout Balance</h6>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    <div class="col-12 lg:col-6 xl:col-4" *ngIf="!loading[2]">
+        <div class="card mb-0  l-bg-2">
+            <div class="flex justify-content-between mb-3">
+                <div>
+                    
+                
+                    <h3 style="color: #fff" class="mb-2">₹ {{payoutCard.PayoutAccountBalance}}</h3>
+                    <h6 style="color: #fff"  class="card-title mb-0">Payout Account Balance</h6>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 lg:col-6 xl:col-4" *ngIf="!loading[2]">
+        <div class="card mb-0  l-bg-4">
+            <div class="flex justify-content-between mb-3">
+                <div>
+                    
+                
+                    <h3 style="color: #fff" class="mb-2">₹ {{payoutCard.AvailableBalance}}</h3>
+                    <h6 style="color: #fff"  class="card-title mb-0">Available Balance</h6>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+   </div>
+
+</p-dialog>
+<p-dialog header="{{client.Value}} Last 4 Days Chart" [modal]="true" [(visible)]="chartVisible" [style]="{ width: '100rem' }">
+    <div class="card">
+      
+        <p-chart type="bar" [data]="chartData" [options]="chartOptions"></p-chart>
+    </div>
+
+</p-dialog>
+<p-dialog header="{{client.Value}} Today's Success Rate Chart" [modal]="true" [(visible)]="chartSRvisible" [style]="{ width: '100rem' }">
+    <div class="card">
+      
+        <p-chart type="bar" [data]="chartSRData" [options]="chartOptions"></p-chart>
+    </div>
+
+</p-dialog>
+<p-dialog header="{{client.Value}} Last 4 Days Chart" [modal]="true" [(visible)]="chartVisible" [style]="{ width: '100rem' }">
+    <div class="card">
+      
+        <p-chart type="bar" [data]="chartData" [options]="chartOptions"></p-chart>
+    </div>
+
+</p-dialog>
+<p-dialog header="PayIn Gatway Collection Report" [modal]="true" [(visible)]="payInVisible" [style]="{ width: '50rem', height: '90vh' }"   [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+    <div class="card">
+    <app-pay-in *ngIf="payInVisible"> </app-pay-in>
+    </div>
+</p-dialog>
+<p-dialog header="Calculate Success Rate Report" [modal]="true" [(visible)]="rushVisible" [style]="{ width: '50rem', height: '90vh' }"   [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+    <div class="card">
+    <app-rush *ngIf="rushVisible"> </app-rush>
+    </div>
+</p-dialog>
+<p-dialog header="Calculate Success Rate Report" [modal]="true" [(visible)]="successsVisible" [style]="{ width: '60rem', height: '100vh' }"   [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+    <div class="card">
+    <app-today-success *ngIf="successsVisible"> </app-today-success>
+    </div>
+</p-dialog>
+

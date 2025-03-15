@@ -1,0 +1,21 @@
+<div class="col-12 xl:col-12">
+
+
+    <h6>Popay Prefund</h6>
+    <div class="flex flex-wrap gap-2 justify-center sticky top-0 bg-white z-10 p-2">
+      <p-button (onClick)="startProcess()">Start</p-button>
+      <!-- <p-button *ngIf="messages.length>0 && state=='Running'" (onClick)="pauseProcess()">Pause</p-button>
+      <p-button *ngIf="messages.length>0 && state=='Paused'" (onClick)="resumeProcess()">Resume</p-button> -->
+      <p-button *ngIf="messages.length>0 && state!='Stopped'" (onClick)="stopProcess()">Stop</p-button>
+  </div>
+  <div *ngIf="messages.length>0" class="overflow-auto max-h-96 mt-2 p-2 border border-gray-300 rounded-lg"
+    #messageContainer>
+    <ul class="cmd-output">
+          <li *ngFor="let item of messages; index as i" ><span [innerHTML]="item"></span></li>
+      </ul>
+      <!-- <div class=" flex flex-wrap gap-2 justify-center">
+      <p-button (onClick)="pauseProcess()">Pause</p-button>
+      <p-button (onClick)="resumeProcess()">Resume</p-button>
+      <p-button (onClick)="stopProcess()">Stop</p-button>
+    </div> -->
+  </div></div>

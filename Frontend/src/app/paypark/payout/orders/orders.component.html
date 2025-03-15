@@ -1,0 +1,167 @@
+<div class="col-12">
+    <div class="card">
+ 
+        <!-- UDF1 -->
+         <div class="p-fluid grid formgrid">
+        <div class="col-12 md:col-12">
+          <label for="orderno">Order Number (Comma Separated)</label>
+          <input pInputText #orderno name="orderno" id="orderno" placeholder="Enter Order number" 
+          >
+        </div>
+      
+
+
+        <!-- Submit Button -->
+        <div class="col-12 pt-5">
+          <button pButton type="submit" (click)="GetOrder(orderno.value)"  [loading]="loading" label="submit" [style.width]="'150px'"></button>
+        </div>
+      </div>
+
+      <div class="container">
+        <div *ngIf="mainList" class="col-12">
+          <div class="card">
+            <p-table
+              #dt1
+              [value]="mainList"
+              [rows]="10"
+              [rowsPerPageOptions]="[10,50]"
+              [loading]="loading"
+              [paginator]="true"
+              dataKey="id"
+              responsiveLayout="scroll"
+              [globalFilterFields]="[
+                'id',
+                'order_id',
+                'customer_id',
+                'amount',
+                'PG',
+                'guid',
+                'cdate',
+                'access',
+                'client',
+                'environment',
+                'me_id',
+                'exp_time',
+                'ip_address',
+                'ip_location',
+                'client_info',
+                'customer_name',
+                'mobile',
+                'email',
+                'redirect_url',
+                'upi_id',
+                'pay_mode',
+                'pg_name',
+                'pg_account',
+                'pg_cycle'
+              ]"
+            >
+              <ng-template pTemplate="caption">
+                <div class="flex justify-content-between">
+                  <button
+                    pButton
+                    label="Clear"
+                    class="p-button-outlined"
+                    icon="pi pi-filter-slash"
+                    (click)="clear(dt1)"
+                  ></button>
+                  <button
+                  pButton
+                  label="Export to Excel"
+                  class="p-button-success"
+                  icon="pi pi-file-excel"
+                  (click)="exportToExcel()"
+                ></button>
+                  <span class="p-input-icon-left">
+                    <i class="pi pi-search"></i>
+                    <input
+                      pInputText
+                      type="text"
+                      (input)="onGlobalFilter(dt1, $event)"
+                      placeholder="Search..."
+                      class="search-input"
+                    />
+                  </span>
+                </div>
+              </ng-template>
+      
+              <ng-template pTemplate="header">
+                <tr>
+                  <th class="th">ID</th>
+                  <th class="th">Order ID</th>
+                  <th class="th">Customer ID</th>
+                  <th class="th">Amount</th>
+                  <th class="th">PG</th>
+                  <th class="th">GUID</th>
+                  <th class="th">Creation Date</th>
+                  <th class="th">Access</th>
+                  <th class="th">Client</th>
+                  <th class="th">Environment</th>
+                  <th class="th">ME ID</th>
+                  <th class="th">Expiration Time</th>
+                  <th class="th">IP Address</th>
+                  <th class="th">IP Location</th>
+                  <th class="th">Client Info</th>
+                  <th class="th">Customer Name</th>
+                  <th class="th">Mobile</th>
+                  <th class="th">Email</th>
+                  <th class="th">Redirect URL</th>
+                  <th class="th">UPI ID</th>
+                  <th class="th">Pay Mode</th>
+                  <th class="th">PG Name</th>
+                  <th class="th">PG Account</th>
+                  <th class="th">PG Cycle</th>
+                </tr>
+              </ng-template>
+      
+              <ng-template pTemplate="body" let-transaction>
+                <tr>
+                  <td class="td">{{ transaction.id }}</td>
+                  <td class="td">{{ transaction.order_id }}</td>
+                  <td class="td">{{ transaction.customer_id || 'N/A' }}</td>
+                  <td class="td">{{ transaction.amount }}</td>
+                  <td class="td">{{ transaction.PG }}</td>
+                  <td class="td">{{ transaction.guid }}</td>
+                  <td class="td">{{ transaction.cdate ? (transaction.cdate | date: 'dd/MM/yyyy HH:mm') : 'N/A' }}</td>
+                  <td class="td">{{ transaction.access }}</td>
+                  <td class="td">{{ transaction.client }}</td>
+                  <td class="td">{{ transaction.environment }}</td>
+                  <td class="td">{{ transaction.me_id }}</td>
+                  <td class="td">{{ transaction.exp_time ? (transaction.exp_time | date: 'dd/MM/yyyy HH:mm') : 'N/A' }}</td>
+                  <td class="td">{{ transaction.ip_address || 'N/A' }}</td>
+                  <td class="td">{{ transaction.ip_location || 'N/A' }}</td>
+                  <td class="td">{{ transaction.client_info || 'N/A' }}</td>
+                  <td class="td">{{ transaction.customer_name }}</td>
+                  <td class="td">{{ transaction.mobile }}</td>
+                  <td class="td">{{ transaction.email }}</td>
+                  <td class="td">{{ transaction.redirect_url }}</td>
+                  <td class="td">{{ transaction.upi_id || 'N/A' }}</td>
+                  <td class="td">{{ transaction.pay_mode }}</td>
+                  <td class="td">{{ transaction.pg_name || 'N/A' }}</td>
+                  <td class="td">{{ transaction.pg_account || 'N/A' }}</td>
+                  <td class="td">{{ transaction.pg_cycle }}</td>
+                </tr>
+              </ng-template>
+      
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="24" class="text-center">No data found.</td>
+                </tr>
+              </ng-template>
+      
+              <ng-template pTemplate="loadingbody">
+                <tr>
+                  <td colspan="24" class="text-center">
+                    <p-skeleton *ngFor="let _ of [1, 2, 3]" width="100%"></p-skeleton>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+        </div>
+      </div>
+       
+      
+    
+    </div>
+  </div>

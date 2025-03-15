@@ -1,0 +1,113 @@
+<div class="col-12 xl:col-12">
+    <div class="p-fluid p-formgrid grid">
+        <div class="col-12 md:col-4 lg:col-4">
+            <label htmlFor="pg">Gateway</label>
+            <p-dropdown 
+                    [(ngModel)]="pg" 
+                    [options]="gatewayList"
+                    optionLabel="Text"
+                    optionName="Value"
+                    placeholder="Select a Gateway"
+                    [filter]="true"
+        filterBy="Value" 
+                     />
+        </div>
+      
+        <div class="col-12 md:col-4 lg:col-4">
+            <label htmlFor="pgName">Client</label>
+                    <p-dropdown 
+                            [(ngModel)]="client" 
+                            [options]="clientList"
+                            optionLabel="Text"
+                            optionName="Value"
+                            placeholder="Select a Client"
+                            [filter]="true"
+                filterBy="Value" 
+                             />
+        </div>
+        <div class="col-12 md:col-4 lg:col-4">
+            <label htmlFor="pgName">Time</label>
+                    <p-dropdown 
+                            [(ngModel)]="time" 
+                            [options]="timeList"
+                            optionLabel="Text"
+                            optionName="Value"
+                            placeholder="Select"
+                            [filter]="true"
+                filterBy="Value" 
+                             />
+        </div>
+        <div class="col-12 md:col-4 lg:col-4">
+            <label htmlFor="state">Date</label>
+            <p-calendar [(ngModel)]="date" 
+             dateFormat="dd/mm/yy" [showIcon]="true"   />
+         </div>
+         <div class="col-12 md:col-2 lg:col-2" style="padding-top: 32px;padding-left: 0px;">
+    
+            <p-button class="pl-2" rounded="true" icon="pi pi-search" (onClick)="GetSuccssCalCulateReportByPg()"   />
+          </div>
+    </div>
+    <p-table #dt1 [value]="mainList" dataKey="id"
+    [rows]="100"
+    [rowsPerPageOptions]="[10, 25, 50, 100]"
+    [loading]="loading"
+    [paginator]="true"
+    [globalFilterFields]="['pg','client','totalOrders','success','failed','successRate']"
+    responsiveLayout="scroll">
+
+    <ng-template pTemplate="caption">
+        <div class="flex justify-content-between flex-column sm:flex-row">
+            <button pButton label="Clear" class="p-button-outlined mb-2" icon="pi pi-filter-slash" (click)="clear(dt1)"></button>
+            <span class="p-input-icon-left mb-2">
+                <i class="pi pi-search"></i>
+                <input pInputText type="text" #filter (input)="onGlobalFilter(dt1, $event)" placeholder="Search Keyword" class="w-full"/>
+            </span>
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="header">
+        <tr>
+            <th class="th">PG</th>
+            <th class="th" *ngIf="isPg!=''">Client</th>
+            <th class="th">Total Orders</th>
+            <th class="th">Success</th>
+            <th class="th">Failed</th>
+            <th class="th">Success Rate</th>
+        </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-mainList>
+        <tr *ngIf="!loading">
+            <td class="td">{{ mainList.PG }}</td>
+            <td class="td" *ngIf="isPg!=''">{{ mainList.Client }}</td>
+            <td class="td">{{ mainList.TotalOrders }}</td>
+            <td class="td">{{ mainList.Success }}</td>
+            <td class="td">{{ mainList.Failed }}</td>
+            <td class="td">
+                <p-tag value="{{ mainList.SuccessRate }} %" [severity]="mainList.Colors"></p-tag>
+            </td>
+        </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+        <tr>
+            <td colspan="6">No data found.</td>
+        </tr>
+    </ng-template>
+
+    <ng-template pTemplate="loadingbody">
+        <tr *ngFor="let i of [].constructor(10)">
+            <td><p-skeleton></p-skeleton></td>
+            <td><p-skeleton></p-skeleton></td>
+            <td><p-skeleton></p-skeleton></td>
+            <td><p-skeleton></p-skeleton></td>
+            <td><p-skeleton></p-skeleton></td>
+            <td><p-skeleton></p-skeleton></td>
+        </tr>
+    </ng-template>
+
+</p-table>
+
+   
+
+</div>

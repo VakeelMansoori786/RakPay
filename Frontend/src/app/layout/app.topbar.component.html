@@ -1,0 +1,45 @@
+<div class="layout-topbar">
+    <a class="layout-topbar-logo" routerLink="">
+        <img src="assets/layout/images/logo.png" alt="logo">
+        
+    </a>
+
+    <button #menubutton class="p-link layout-menu-button layout-topbar-button" (click)="layoutService.onMenuToggle()">
+        <i class="pi pi-bars"></i>
+    </button>
+
+    <button #topbarmenubutton class="p-link layout-topbar-menu-button layout-topbar-button" (click)="layoutService.showProfileSidebar()">
+        <i class="pi pi-ellipsis-v"></i>
+    </button>
+
+    <div #topbarmenu class="layout-topbar-menu" [ngClass]="{'layout-topbar-menu-mobile-active': layoutService.state.profileSidebarVisible}">
+        <button class="p-link layout-topbar-button"  (click)="changeTheme()" >
+            <i *ngIf="isDarkMode" class="pi pi-sun"></i>
+            <i *ngIf="!isDarkMode" class="pi pi-moon"></i>
+            <span>Profile</span>
+        </button>
+        <strong style="    padding: 10px;">{{this.user?.Fullname}}</strong>
+        <button class="p-link layout-topbar-button"  (click)="op.toggle($event)" >
+            <i class="pi pi-user"></i>
+            <span>Profile</span>
+        </button>
+        <p-overlayPanel #op>
+            <ul class="list-none p-0 m-0">
+        
+                <li class="flex items-center gap-2 px-2 py-3 hover:bg-emphasis cursor-pointer rounded-border" (click)="changePassword()">
+                    <i class="pi pi-cog"></i>
+                    <span>Change Password</span>
+                </li>
+                <li class="flex items-center gap-2 px-2 py-3 hover:bg-emphasis cursor-pointer rounded-border" (click)="logout()">
+                    <i class="pi pi-sign-out"></i>
+                    <span>Logout</span>
+                </li>
+            </ul>
+        </p-overlayPanel>
+        
+        <!-- Button to toggle the Overlay Panel -->
+      
+        
+      
+    </div>
+</div>

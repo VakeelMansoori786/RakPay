@@ -1,0 +1,26 @@
+<div class="col-12 xl:col-12">
+    <h6>Callback Payout</h6>
+    
+    <!-- Fixed Buttons Section -->
+    <div class="flex flex-wrap gap-2 justify-center sticky top-0 bg-white z-10 p-2">
+      <p-button (onClick)="startProcess()">Start</p-button>
+      <p-button *ngIf="messages.length > 0 && state != 'Stopped'" (onClick)="stopProcess()">Stop</p-button>
+ 
+    </div>
+    
+    <!-- Scrollable Message Section -->
+    <div 
+      *ngIf="messages.length > 0" 
+      class="overflow-auto max-h-96 mt-2 p-2 border border-gray-300 rounded-lg"
+      #messageContainer
+    >
+    <ul class="cmd-output">
+        <li *ngFor="let item of messages; index as i">
+          <strong>
+            Payout Callback: {{ item.order_id }} | {{ item.txn_type }} | {{ item.client }} | {{ item.pg }}  | {{ item.account_name }} | {{ item.amount }} | {{ item.cdate | date: 'dd/MM/yy h:mm:ss a' }}
+          </strong>
+        </li>
+      </ul>
+    </div>
+  </div>
+  

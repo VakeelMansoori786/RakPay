@@ -1,0 +1,286 @@
+<p-toast key="tst" position="top-center"></p-toast>
+<p-confirmDialog />
+<div class="grid">
+    <div class="col-12 xl:col-12">
+        <div class="card">
+            <h5>Withdrawal</h5>
+            <div class="p-fluid p-formgrid grid">
+                
+                <div class="col-12 md:col-2 lg:col-2">
+                    <label htmlFor="pg">Order ID/Txn Reference</label>
+                    <input type="Text" pInputText [(ngModel)]="order_id" />
+                </div>
+                <div class="col-12 md:col-2 lg:col-2">
+                    <label htmlFor="state">From Date</label>
+                    <p-calendar [(ngModel)]="from_date" 
+                     dateFormat="dd/mm/yy" [showIcon]="true"   />
+                 </div>
+                 <div class="col-12 md:col-2 lg:col-2">
+                     <label htmlFor="state">To Date</label>
+                     <p-calendar [(ngModel)]="to_date"
+                      dateFormat="dd/mm/yy" [showIcon]="true"   />
+                  </div>
+                  <div class="col-12 md:col-2 lg:col-2">
+                    <label htmlFor="pgName">Status</label>
+                            <p-dropdown 
+                                    [(ngModel)]="status" 
+                                    [options]="statusList"
+                                    optionLabel="Text"
+                                    optionName="Value"
+                                    placeholder="Select a Status"
+                                    [filter]="true"
+                        filterBy="Value" 
+                                     />
+                </div>
+            <div class="col-12 md:col-2 lg:col-2"  *ngIf="(userType=='SuperAdmin' || userType=='Admin' || userType=='Multi Client') && isRakUser=='0'">
+                <label htmlFor="pgName">Client</label>
+                        <p-dropdown 
+                                [(ngModel)]="client" 
+                                [options]="clientList"
+                                optionLabel="Text"
+                                optionName="Value"
+                                placeholder="Select a Client"
+                                [filter]="true"
+                    filterBy="Value" 
+                                 />
+            </div>
+            <div class="col-12 md:col-2 lg:col-2"   *ngIf="(userType=='SuperAdmin' || userType=='Admin')  && isRakUser=='0'">
+                <label htmlFor="pg">PG</label>
+                <p-dropdown 
+                        [(ngModel)]="pg" 
+                        [options]="gatewayList"
+                        optionLabel="Text"
+                        optionName="Value"
+                        placeholder="Select a PG"
+                        (onChange)="GetPGAccount()"
+                        [filter]="true"
+            filterBy="Value" 
+                         />
+            </div>
+            <div class="col-12 md:col-2 lg:col-2" *ngIf="pgAccountList.length>0 && (userType=='SuperAdmin' || userType=='Admin')">
+                <label htmlFor="pgaccount">Account</label>
+                <p-dropdown 
+                        [(ngModel)]="pgaccount" 
+                        [options]="pgAccountList"
+                        optionLabel="Text"
+                        optionName="Value"
+                        placeholder="Select a Account"
+                        [filter]="true"
+            filterBy="Value" 
+                         />
+            </div>
+            <div class="col-12 md:col-2 lg:col-2" *ngIf="(userType=='SuperAdmin' || userType=='Admin')">
+                <label htmlFor="dateType">Date Type</label>
+                <p-dropdown 
+                        [(ngModel)]="dateType" 
+                        [options]="dateTypeList"
+                        optionLabel="Text"
+                        optionName="Value"
+                        placeholder="Select a Date"
+                        [filter]="true"
+            filterBy="Value" 
+                         />
+            </div>
+            <div style="padding-top: 2.35rem;display: flex;" >
+            <p-button class="pl-2" label="Search" rounded="true" icon="pi pi-search"  [loading]="loading[0]" (onClick)="GetWithdrawalList(0,10,'cdate')"   />
+            <p-button [style.padding-left]="'1px'" icon="pi pi-file-excel" label="Export" (onClick)="exportToExcel()"  [loading]="loading[1]"  />
+        </div>
+            </div>
+            <div class="col-12 flex flex-nowrap gap-2">
+                <div class="flex-1">
+                    <div class="card shadow-lg border-round transition-all hover:shadow-2xl" style="padding: 10px; margin: 5px 0;">
+                        <div *ngIf="loading[0]" class="flex justify-content-between mb-2">
+                            <div class="p-skeleton" style="width: 150px; height: 1.5rem;"></div>
+                            <p-skeleton size="4rem" styleClass="mr-2" />
+                        </div>
+                        <div *ngIf="!loading[0]">
+                            <div class="flex justify-content-between mb-2">
+                                <div>
+                                    <span class="block text-600 font-semibold mb-2">Payout Count</span>
+                                    <div class="text-900 font-bold text-3xl">{{total.payoutCount}}</div>
+                                </div>
+                                <div class="flex align-items-center justify-content-center bg-yellow-200 border-round p-2 hover:bg-yellow-300 transition-all">
+                                    <i class="pi pi-check-circle text-yellow-600 text-3xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="flex-1">
+                    <div class="card shadow-lg border-round transition-all hover:shadow-2xl" style="padding: 10px; margin: 5px 0;">
+                        <div *ngIf="loading[0]" class="flex justify-content-between mb-2">
+                            <div class="p-skeleton" style="width: 150px; height: 1.5rem;"></div>
+                            <p-skeleton size="4rem" styleClass="mr-2" />
+                        </div>
+                        <div *ngIf="!loading[0]">
+                            <div class="flex justify-content-between mb-2">
+                                <div>
+                                    <span class="block text-600 font-semibold mb-2"> Payout Amount</span>
+                                    <div class="text-900 font-bold text-3xl">INR {{total.payoutAmount}}</div>
+                                </div>
+                                
+                                <div class="flex align-items-center justify-content-center bg-indigo-200 border-round p-2 hover:bg-indigo-300 transition-all">
+                                    <i class="pi pi-money-bill text-indigo-600 text-3xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="flex-1">
+                    <div class="card shadow-lg border-round transition-all hover:shadow-2xl" style="padding: 10px; margin: 5px 0;">
+                        <div *ngIf="loading[0]" class="flex justify-content-between mb-2">
+                            <div class="p-skeleton" style="width: 150px; height: 1.5rem;"></div>
+                            <p-skeleton size="4rem" styleClass="mr-2" />
+                        </div>
+                        <div *ngIf="!loading[0]">
+                            <div class="flex justify-content-between mb-2">
+                                <div>
+                                    <span class="block text-600 font-semibold mb-2">Settlement Count</span>
+                                    <div class="text-900 font-bold text-3xl"> {{total.settlementCount}}</div>
+                                </div>
+                                <div class="flex align-items-center justify-content-center bg-pink-200 border-round p-2 hover:bg-pink-300 transition-all">
+                                    <i class="pi pi-shopping-cart text-pink-600 text-3xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="flex-1">
+                    <div class="card shadow-lg border-round transition-all hover:shadow-2xl" style="padding: 10px; margin: 5px 0;">
+                        <div *ngIf="loading[0]" class="flex justify-content-between mb-2">
+                            <div class="p-skeleton" style="width: 150px; height: 1.5rem;"></div>
+                            <p-skeleton size="4rem" styleClass="mr-2" />
+                        </div>
+                        <div *ngIf="!loading[0]">
+                            <div class="flex justify-content-between mb-2">
+                                <div>
+                                    <span class="block text-600 font-semibold mb-2">Settlement Amount</span>
+                                    <div class="text-900 font-bold text-3xl">INR {{total.settlementAmount}}</div>
+                                </div>
+                                <div class="flex align-items-center justify-content-center bg-teal-200 border-round p-2 hover:bg-teal-300 transition-all">
+                                    <i class="pi pi-wallet text-teal-600 text-3xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 xl:col-12" *ngIf="mainList.length>0 || loading[0]==true">
+                <p-table   #dt1
+                [value]="mainList"
+                [lazy]="true" [paginator]="true" [rows]="10" [totalRecords]="totalRecords" (onLazyLoad)="onPageChange($event)" 
+                [loading]="loading[0]"
+                [rowHover]="true"
+      currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" 
+      [showCurrentPageReport]="true">
+    
+      <ng-template pTemplate="caption">
+        <div class="flex justify-content-between flex-column sm:flex-row">
+            <!-- Clear Button (Left Side) -->
+            <button pButton label="Clear" class="p-button-outlined mb-2" icon="pi pi-filter-slash" (click)="clear(dt1)"></button>
+            
+            <!-- Excel and Search (Right Side) -->
+            <div class="flex sm:flex-row flex-column justify-content-end">
+                <p-button icon="pi pi-file-excel" class="success" title="Export to Excel" (onClick)="exportToExcel()"  [loading]="loading[1]"/>
+                
+                <span class="p-input-icon-left mb-2 ml-2">
+                    <i class="pi pi-search"></i>
+                    <input pInputText type="text" #filter (input)="onGlobalFilter(dt1, $event)" placeholder="Search Keyword" class="w-full"/>
+                </span>
+            </div>
+        </div>
+    </ng-template>
+    
+    
+        <ng-template pTemplate="header">
+            <tr>
+                <th class="th">Txn Date</th>
+                <th class="th">Order ID</th>
+                <th class="th">Account No</th>
+                <th class="th">Benificiary Name</th>
+                <th class="th">Amount</th>
+                <th class="th">UTR</th>
+                <th class="th">Status</th>
+                <th class="th"  *ngIf="(userType=='SuperAdmin' || userType=='Admin')">PG</th>
+                <th class="th" *ngIf="(userType=='SuperAdmin' || userType=='Admin')" >Client</th>
+                <th class="th">PayMode</th>
+                <th class="th">Remark</th>
+                <th class="th" *ngIf="(userType=='SuperAdmin' || userType=='Admin' || isRakUser=='1') && isOld==false" >Action</th>
+            </tr>
+        </ng-template>
+    
+        <ng-template pTemplate="body" let-mainList>
+            <tr *ngIf="!loading[0]"  [ngClass]="(mainList.status === 'FAILED') ? 'text-danger' : ''">
+                <td>{{ mainList.cdate }}</td>
+                <td>{{ mainList.order_id }}</td>
+                <td>{{ mainList.account_number }}</td>
+                <td>{{ mainList.beneficiary_name }}</td>
+                <td>{{ mainList.amount }}</td>
+                <td>{{ mainList.utr }}</td>
+                <td> <p-tag 
+                    [value]="mainList.status" 
+                    [severity]="getSeverity(mainList.status)" /></td>
+                <td   *ngIf="(userType=='SuperAdmin' || userType=='Admin')">{{ mainList.PG }}</td>
+                <td   *ngIf="(userType=='SuperAdmin' || userType=='Admin')">{{ mainList.client }}</td>
+                <td>{{ mainList.pay_mode }}</td>
+                <td>{{ mainList.reason }}</td>
+                <td style="display: flex; "*ngIf="(userType=='SuperAdmin' || userType=='Admin') && isOld==false">
+                    <span style="padding-right: 1px;" *ngIf="(mainList.status == 'PENDING')">
+                        <p-button title="Cancel"   [loading]="loading[2]" (click)="CancelPendingPayout($event,mainList.id)" icon="pi pi-ban" />
+                    </span>
+                        <span *ngIf="(mainList.status == 'COMPLETED')">
+                          <span  style="padding-right: 1px;"> <p-button title="Resend Webhook" [loading]="loading[3]" (click)="ResendPayoutWebhook($event,mainList.id)" icon="pi pi-send" /></span> 
+                          <span  style="padding-right: 1px;">   <p-button title="Failed"  [loading]="loading[4]" (click)="MakePayoutFailed($event,mainList.id)" icon="pi pi-times" /></span> 
+                        </span>
+                        <span  style="padding-right: 1px;" *ngIf="(mainList.status == 'FAILED')">
+                            <p-button title="Resend Webhook" [loading]="loading[3]" (click)="ResendPayoutWebhook($event,mainList.id)" icon="pi pi-send" />
+                        </span>
+                 
+                    
+                </td>
+                <td style="display: flex; "*ngIf="(isRakUser=='1') && isOld==false">
+                    
+                        <span  style="padding-right: 1px;" *ngIf="(mainList.status == 'FAILED' || mainList.status == 'COMPLETED')">
+                            <p-button title="Resend Webhook" [loading]="loading[3]" (click)="ResendPayoutWebhook($event,mainList.id)" icon="pi pi-send" />
+                        </span>
+                 
+                    
+                </td>
+
+            </tr>
+        </ng-template>
+    
+        <ng-template pTemplate="emptymessage">
+            <tr>
+                <td colspan="12">No data found.</td>
+            </tr>
+        </ng-template>
+    
+            <ng-template pTemplate="loadingbody">
+                <tr *ngFor="let row of [0,1,2,3,4,5,6,7,8,9,10,11]; let i = index">
+                    <td *ngIf="(userType=='SuperAdmin' || userType=='Admin')"><p-skeleton></p-skeleton></td>
+                    <td *ngIf="(userType=='SuperAdmin' || userType=='Admin')"><p-skeleton></p-skeleton></td>
+                    <td *ngIf="(userType=='SuperAdmin' || userType=='Admin' || isRakUser=='1') && isOld==false"><p-skeleton></p-skeleton></td>
+                    <td><p-skeleton></p-skeleton></td>
+                    <td><p-skeleton></p-skeleton></td>
+                    <td><p-skeleton></p-skeleton></td>
+                    <td><p-skeleton></p-skeleton></td>
+                    <td><p-skeleton></p-skeleton></td>
+                    <td><p-skeleton></p-skeleton></td>
+                    <td><p-skeleton></p-skeleton></td>
+                    <td><p-skeleton></p-skeleton></td>
+                    <td><p-skeleton></p-skeleton></td>
+                </tr>
+              </ng-template>
+    
+        
+    
+    </p-table>
+    
+            </div>
+        </div>
+        </div>
+    </div>

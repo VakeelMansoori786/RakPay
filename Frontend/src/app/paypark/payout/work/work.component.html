@@ -1,0 +1,105 @@
+<p-toast key="tst" position="top-center"></p-toast>
+<div class="grid">
+  <div class="col-12 xl:col-12">
+    <div class="card">
+        <h5>Report</h5>
+        <div class=" flex flex-wrap gap-2 justify-center">
+            <p-button label="COUNT" (onClick)="show(0)"  size="small"  />
+            <p-button label="ALLOCATION" (onClick)="show(1)" size="small" />
+            <p-button label="DEALLOCATION" (onClick)="show(5)" size="small" />
+            <p-button label="SCHEDULER COUNTS " (onClick)="show(2)"   size="small" />
+            <p-button label="DATE WISE" (onClick)="show(3)"   size="small" />
+            <p-button label="STATUS" (onClick)="show(4)"   size="small" />
+            <p-button label="ORDERS" (onClick)="show(6)"   size="small" />
+            <p-button label="TRANSACTION" (onClick)="show(7)"   size="small" />
+            <p-button label="CLIENT WISE" (onClick)="show(8)"   size="small" />
+
+    </div>
+  
+    </div>
+    <div class="col-12 xl:col-12">
+      <div class="card">
+        <h5>Scheduler</h5>
+
+        
+        <p-tabView orientation="left">
+            <p-tabPanel header="FLOXYNEW" class="line-height-3 m-0">
+       <app-floxy-new></app-floxy-new>
+            </p-tabPanel>
+            <p-tabPanel header="BELL (POPAY)" class="line-height-3 m-0">
+              <app-popay-bell></app-popay-bell>
+            </p-tabPanel>
+            <p-tabPanel header="POP1 (POPAY)" class="line-height-3 m-0">
+              <app-popay-pop1></app-popay-pop1>
+            </p-tabPanel>
+            <p-tabPanel header="PHONEPE (POPAY)" class="line-height-3 m-0">
+              <app-popay-phonepe></app-popay-phonepe>
+          
+            </p-tabPanel>
+            <p-tabPanel header="POPPAY PREFUND (POPAY)" class="line-height-3 m-0">
+              <app-popay-prefund></app-popay-prefund>
+          
+            </p-tabPanel>
+            
+            <p-tabPanel header="MERIT" class="line-height-3 m-0">
+              <app-merit></app-merit>
+                   </p-tabPanel>
+                          <p-tabPanel header="WPAY" class="line-height-3 m-0">
+                            <app-wpay></app-wpay>
+                                 </p-tabPanel>
+                                 <p-tabPanel header="CALLBACK LOG" class="line-height-3 m-0">
+                                   <app-webhook-log></app-webhook-log>
+                                        </p-tabPanel>
+        </p-tabView>
+      </div>
+      </div>
+</div>
+
+
+
+
+ 
+
+</div>
+
+
+<p-dialog header="COUNT" [modal]="true" [(visible)]="visible[0]" [style]="{  width: '100rem', height: '60vh' }"   [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+  <app-count></app-count>
+  
+</p-dialog>
+
+
+<p-dialog header="ALLOCATION" [modal]="true" [(visible)]="visible[1]" [style]="{  width: '100rem', height: '60vh' }"    [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+
+<app-allocation></app-allocation>
+</p-dialog>
+
+<p-dialog header="DEALLOCATION" [modal]="true" [(visible)]="visible[5]" [style]="{  width: '100rem', height: '60vh' }"    [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+
+  <app-deallocation></app-deallocation>
+</p-dialog>
+<p-dialog header="SCHEDULAR COUNTS " [modal]="true" [(visible)]="visible[2]"  [style]="{  width: '100rem', height: '90vh' }"   [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+
+  <app-schedular-count></app-schedular-count>
+</p-dialog>
+<p-dialog header="DATE WISE" [modal]="true" [(visible)]="visible[3]" [style]="{  width: '100rem', height: '90vh' }"  [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+
+ <app-date-wise></app-date-wise>
+ 
+</p-dialog>
+<p-dialog header="Status" [modal]="true" [(visible)]="visible[4]"  [style]="{  width: '100rem', height: '90vh' }"  [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+<app-reference-status></app-reference-status>
+ 
+</p-dialog>
+<p-dialog header="ORDERS" [modal]="true" [(visible)]="visible[6]"  [style]="{  width: '100rem', height: '90vh' }"  [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+<app-orders></app-orders>
+ 
+</p-dialog>
+<p-dialog header="TRANSACTION" [modal]="true" [(visible)]="visible[7]"  [style]="{  width: '100rem', height: '90vh' }"   [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+<app-master-transaction></app-master-transaction>
+ 
+</p-dialog>
+<p-dialog  header="CLIENT WISE" [modal]="true" [(visible)]="visible[8]" [style]="{  width: '100rem', height: '90vh' }"  [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+<app-client-wise></app-client-wise>
+ 
+</p-dialog>

@@ -1,0 +1,833 @@
+<p-toast key="tst"></p-toast>
+<div class="col-12">
+    <div class="card">
+        <h5>Amount Transfer  ({{mainForm.value.date}})</h5>
+        <div class=" flex flex-wrap gap-2 justify-center">
+            <p-button label="Add New Bank" (onClick)="show(0)"  size="small"  />
+            <p-button label="Add New Company" (onClick)="show(1)" size="small" />
+        </div>
+  
+        <p-tabView orientation="left" (onChange)="onTabChange($event)">
+            <p-tabPanel header="RTGS OUTSIDE" class="line-height-3 m-0">
+              <div class="col-12">
+                  <div class="grid p-fluid" [formGroup]="detailForm">
+               
+          
+                    <div class="col-12 md:col-3 lg:col-3">
+                          <label htmlFor="state">From (Firm Name)<span style="color: red;">*</span></label>
+            
+                          <p-dropdown 
+                          formControlName="account_id" 
+                          [options]="parkingAccountList"
+                          optionLabel="account_name"
+                          optionValue="account_id"
+                          placeholder="Select"
+                          [filter]="true"
+                          class="dropdown"
+                          [ngClass]="{'ng-invalid ng-dirty': detailForm.controls.account_id.touched && detailForm.controls.account_id.invalid}" 
+                          />
+                      </div>  
+                      <div class="col-12 md:col-3 lg:col-3">
+                          <label for="state">Transfer Bank<span style="color: red;">*</span></label>
+                          <input type="text" pInputText formControlName="transfer_bank"   (blur)="Calculation()"   [ngClass]="{'ng-invalid ng-dirty': detailForm.controls.transfer_bank.touched && detailForm.controls.transfer_bank.invalid}" />
+                      </div>  
+                      <div class="col-12 md:col-3 lg:col-3">
+                        <label for="state">Client<span style="color: red;">*</span></label>
+                        <input type="text" pInputText formControlName="client"   [ngClass]="{'ng-invalid ng-dirty': detailForm.controls.client.touched && detailForm.controls.client.invalid}" />
+                    </div>
+                      <div class="col-12 md:col-3 lg:col-3">
+                          <label for="state">Amount<span style="color: red;">*</span></label>
+                          <input type="number" pInputText formControlName="amount"  (blur)="Calculation()"  [ngClass]="{'ng-invalid ng-dirty': detailForm.controls.amount.touched && detailForm.controls.amount.invalid}" />
+                      </div>  
+                      <div class="col-12 md:col-3 lg:col-3">
+                          <label for="state">UTR<span style="color: red;">*</span></label>
+                          <input type="text" pInputText formControlName="utr"  (blur)="Calculation()"  [ngClass]="{'ng-invalid ng-dirty': detailForm.controls.utr.touched && detailForm.controls.utr.invalid}" />
+                      </div>  
+                      <div class="col-12 md:col-6 lg:col-6">
+                        <label for="state">Detail<span style="color: red;">*</span></label>
+                        <div class="flex">
+                            <input type="text" pInputText formControlName="detail" class="flex-grow-1"
+                                [ngClass]="{'ng-invalid ng-dirty': detailForm.controls.detail.touched && detailForm.controls.detail.invalid}" />
+                       
+                            <button pButton pRipple type="button" [loading]="loading[0]" label="Save"  class="ml-2  p-button-sm" (click)="SaveDetail(detailForm.value,'account_transfer_rishi')"></button>
+                        </div>
+                    </div>
+          
+                    
+          
+                  </div>
+               </div>
+               <div  *ngIf="mainList.rishi && mainList.rishi.length>0"  class="col-12 xl:col-12">
+  
+                  <p-table #dt1 [value]="mainList.rishi"    dataKey="id"
+                  [rows]="100"
+                  [rowsPerPageOptions]="[10, 25, 50]"
+                  [loading]="loading[1]"
+                  [paginator]="true" [globalFilterFields]="['account_name','transfer_bank','amount','utr','detail']" responsiveLayout="scroll">
+                      <ng-template pTemplate="caption">
+                          <div class="flex justify-content-between flex-column sm:flex-row">
+                              <button pButton label="Clear" class="p-button-outlined mb-2" icon="pi pi-filter-slash" (click)="clear(dt1)"></button>
+                              <button
+                                pButton
+                                label="Export to Excel"
+                                class="p-button-success"
+                                icon="pi pi-file-excel"
+                                (click)="exportToExcel(mainList.rishi)"
+                              ></button>
+                              <span class="p-input-icon-left mb-2">
+                                  <i class="pi pi-search"></i>
+                                  <input pInputText type="text" #filter (input)="onGlobalFilter(dt1, $event)" placeholder="Search Keyword" class="w-full"/>
+                              </span>
+                          </div>
+                      </ng-template>
+                      
+                      <ng-template pTemplate="header">
+                          <tr>
+                              <th class="th">From (Firm Name)</th>
+                              <th class="th">Transfer Bank  </th>
+                              <th class="th">Client</th>
+                              <th class="th">Amount</th>
+                              <th class="th">UTR</th>
+                              <th class="th">Detail</th>
+                              <th class="th"> Date</th>
+                              <th class="th">Create By</th>
+                              <th class="th">Edit</th>
+                          </tr>
+                      </ng-template>
+                      <ng-template pTemplate="body" let-mainList >
+                          <tr *ngIf="!loading[1]">
+                              <td  class="td">
+                                  {{mainList.account_name }}
+                              </td>
+                              <td  class="td">
+                                  {{mainList.transfer_bank }}
+                              </td>
+                              <td  class="td">
+                                  {{mainList.client }}
+                              </td>
+                              <td  class="td">
+                                  {{mainList.amount  | indianCurrency }}
+                              </td>
+                              <td  class="td">
+                                  {{mainList.utr }}
+                              </td>
+                              <td  class="td">
+                                  {{mainList.detail }}
+                              </td>
+                              <td  class="td">
+                                  {{ mainList.create_date | date: 'dd/MM/yyyy hh:mm a' }}
+                              </td>
+                              <td  class="td">
+                                  {{mainList.create_by }}
+                              </td>
+                              <td  class="td">
+                                <button pButton pRipple type="button" icon="pi pi-pencil" (click)="GetDetail(mainList)"></button>
+                              </td>
+                          </tr>
+                      </ng-template>
+                      <ng-template pTemplate="footer">
+                        <tr>
+                          <td colspan="3" class="td text-right"><strong>Total:</strong></td>
+                          <td class="td">
+                              <strong>{{this.mainForm.value.total_account_transfer_rishi | indianCurrency }}</strong>
+                          </td>
+                        </tr>
+                      </ng-template>
+                      <ng-template pTemplate="emptymessage">
+                          <tr>
+                              <td colspan="8">No data found.</td>
+                          </tr>
+                      </ng-template>
+                      <ng-template pTemplate="loadingbody" *ngIf="loading[1]">
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          
+                      </ng-template>
+                  </p-table>
+                 
+           
+            </div>
+            </p-tabPanel>
+            <p-tabPanel header="POP PAY PREFUND" class="line-height-3 m-0">
+              <div class="col-12">
+                  <div class="grid p-fluid" [formGroup]="detailForm">
+               
+          
+                   
+                      <div class="col-12 md:col-3 lg:col-3">
+                          <label htmlFor="state">From (Firm Name)<span style="color: red;">*</span></label>
+                          <input type="text" pInputText formControlName="account_id"   (blur)="Calculation()"      [ngClass]="{'ng-invalid ng-dirty': detailForm.controls.account_id.touched && detailForm.controls.account_id.invalid}"  />
+                      </div>   
+                      <div class="col-12 md:col-3 lg:col-3">
+                          <label for="state">Transfer Bank<span style="color: red;">*</span></label>
+                          <input type="text" pInputText formControlName="transfer_bank"   [ngClass]="{'ng-invalid ng-dirty': detailForm.controls.transfer_bank.touched && detailForm.controls.transfer_bank.invalid}" />
+                      </div>  
+                      <div class="col-12 md:col-3 lg:col-3">
+                        <label for="state">Client<span style="color: red;">*</span></label>
+                        <input type="text" pInputText formControlName="client"   [ngClass]="{'ng-invalid ng-dirty': detailForm.controls.client.touched && detailForm.controls.client.invalid}" />
+                    </div>
+                      <div class="col-12 md:col-3 lg:col-3">
+                          <label for="state">Amount<span style="color: red;">*</span></label>
+                          <input type="number" pInputText formControlName="amount"  (blur)="Calculation()"  [ngClass]="{'ng-invalid ng-dirty': detailForm.controls.amount.touched && detailForm.controls.amount.invalid}" />
+                      </div>  
+                      <div class="col-12 md:col-3 lg:col-3">
+                          <label for="state">UTR<span style="color: red;">*</span></label>
+                          <input type="text" pInputText formControlName="utr"   [ngClass]="{'ng-invalid ng-dirty': detailForm.controls.utr.touched && detailForm.controls.utr.invalid}" />
+                      </div>  
+                      <div class="col-12 md:col-6 lg:col-6">
+                          <label for="state">Detail<span style="color: red;">*</span></label>
+                          <div class="flex"> 
+                             <input type="text" pInputText formControlName="detail"   [ngClass]="{'ng-invalid ng-dirty': detailForm.controls.detail.touched && detailForm.controls.detail.invalid}" />
+                            <button pButton pRipple type="button" [loading]="loading[2]" label="Save" class="ml-2  p-button-sm" (click)="SaveDetail(detailForm.value,'account_transfer_popay_prefund')"></button>
+                        </div>  
+                    </div>  
+          
+                     
+          
+                  </div>
+               </div>
+               <div  *ngIf="mainList.prefund && mainList.prefund.length>0"  class="col-12 xl:col-12">
+                  
+                  <p-table #dt2 [value]="mainList.prefund"    dataKey="id"
+                  [rows]="100"
+                  [rowsPerPageOptions]="[10, 25, 50]"
+                  [loading]="loading[2]"
+                  [paginator]="true" [globalFilterFields]="['account_name','transfer_bank','amount','utr','detail']" responsiveLayout="scroll">
+                      <ng-template pTemplate="caption">
+                          <div class="flex justify-content-between flex-column sm:flex-row">
+                              <button pButton label="Clear" class="p-button-outlined mb-2" icon="pi pi-filter-slash" (click)="clear(dt2)"></button>
+                              <button
+                                pButton
+                                label="Export to Excel"
+                                class="p-button-success"
+                                icon="pi pi-file-excel"
+                                (click)="exportToExcel(mainList.prefund)"
+                              ></button>
+                              <span class="p-input-icon-left mb-2">
+                                  <i class="pi pi-search"></i>
+                                  <input pInputText type="text" #filter (input)="onGlobalFilter(dt2, $event)" placeholder="Search Keyword" class="w-full"/>
+                              </span>
+                          </div>
+                      </ng-template>
+                      
+                      <ng-template pTemplate="header">
+                          <tr>
+                              <th class="th">From (Firm Name)</th>
+                              <th class="th">Transfer Bank  </th>
+                              <th class="th">Client</th>
+                              <th class="th">Amount</th>
+                              <th class="th">UTR</th>
+                              <th class="th">Detail</th>
+                              <th class="th"> Date</th>
+                              <th class="th">Create By</th>
+                              <th class="th">Edit</th>
+                          </tr>
+                      </ng-template>
+                      <ng-template pTemplate="body" let-mainList >
+                          <tr *ngIf="!loading[1]">
+                              <td  class="td">
+                                  {{mainList.account_name }}
+                              </td>
+                              <td  class="td">
+                                  {{mainList.transfer_bank }}
+                              </td>
+                              <td  class="td">
+                                  {{mainList.client }}
+                              </td>
+                              <td  class="td">
+                                  {{mainList.amount  | indianCurrency }}
+                              </td>
+                              <td  class="td">
+                                  {{mainList.utr }}
+                              </td>
+                              <td  class="td">
+                                  {{mainList.detail }}
+                              </td>
+                              <td  class="td">
+                                  {{ mainList.create_date | date: 'dd/MM/yyyy hh:mm a' }}
+                              </td>
+                              <td  class="td">
+                                  {{mainList.create_by }}
+                              </td>
+                              
+                              <td  class="td">
+                                <button pButton pRipple type="button" icon="pi pi-pencil" (click)="GetDetail(mainList)"></button>
+                              </td>
+                          </tr>
+                      </ng-template>
+                      <ng-template pTemplate="footer">
+                        <tr>
+                          <td colspan="3" class="td text-right"><strong>Total:</strong></td>
+                          <td class="td">
+                              <strong>{{this.mainForm.value.total_account_transfer_popay_prefund | indianCurrency }}</strong>
+                          </td>
+                        </tr>
+                      </ng-template>
+                      <ng-template pTemplate="emptymessage">
+                          <tr>
+                              <td colspan="8">No data found.</td>
+                          </tr>
+                      </ng-template>
+                      <ng-template pTemplate="loadingbody" *ngIf="loading[2]">
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          
+                      </ng-template>
+                  </p-table>
+                 
+           
+            </div>
+            </p-tabPanel>
+            <p-tabPanel header="WALLET PAY" class="line-height-3 m-0">
+              <div class="p-fluid p-formgrid grid flex flex-wrap lg:flex-nowrap gap-3">
+                  <div  class="col lg:w-auto" *ngIf="!loading[0]">
+                      
+                      <div class="card mb-0  l-bg-1">
+                          <div class="flex justify-content-between mb-3">
+                              <div>
+                                  <h3 style="color: #fff" class="mb-2" >₹{{dashboard.prefund}}</h3>
+                                  <h6 style="color: #fff"  class="card-title mb-0" >PREFUND AMOUNT DIGVIJAY</h6>
+                              </div>
+                              
+                          </div>
+                      </div>
+                  </div>
+                  <div  class="col lg:w-auto" *ngIf="!loading[0]">
+                      <div class="card mb-0  l-bg-2">
+                          <div class="flex justify-content-between mb-3">
+                              <div>
+                                  
+                              
+                                  <h3 style="color: #fff" class="mb-2">₹ {{dashboard.commission}}</h3>
+                                  <h6 style="color: #fff"  class="card-title mb-0">COMMISSION ( {{this.mainForm.value.commission_rate}} %) </h6>
+                              </div>
+                              
+                          </div>
+                      </div>
+                  </div>
+                  <div  class="col lg:w-auto" *ngIf="!loading[0]">
+                      <div class="card mb-0  l-bg-3">
+                          <div class="flex justify-content-between mb-3">
+                              <div>
+                                  
+                              
+                                  <h3 style="color: #fff" class="mb-2">₹ {{dashboard.netToUsed}}</h3>
+                                  <h6 style="color: #fff"  class="card-title mb-0">NET TO BE USED </h6>
+                              </div>
+                              
+                          </div>
+                      </div>
+                  </div>
+                  <div  class="col lg:w-auto" *ngIf="!loading[0]">
+                      <div class="card mb-0  l-bg-5">
+                          <div class="flex justify-content-between mb-3">
+                              <div>
+                                  
+                              
+                                  <h3 style="color: #fff" class="mb-2">₹ {{dashboard.application_amount}}</h3>
+                                  <h6 style="color: #fff"  class="card-title mb-0">USED AS PER DASHBOARD</h6>
+                              </div>
+                              
+                          </div>
+                      </div>
+                  </div>
+                  <div  class="col lg:w-auto" *ngIf="!loading[0]">
+                      <div class="card mb-0  l-bg-6">
+                          <div class="flex justify-content-between mb-3">
+                              <div>
+                                  
+                              
+                                  <h3 style="color: #fff" class="mb-2">₹ {{dashboard.difference}}</h3>
+                                  <h6 style="color: #fff"  class="card-title mb-0">DIFFERENCE</h6>
+                              </div>
+                              
+                          </div>
+                      </div>
+                  </div>
+                  <div  class="col lg:w-auto" *ngIf="!loading[0]">
+                      <div class="card mb-0  l-bg-7">
+                          <div class="flex justify-content-between mb-3">
+                              <div>
+                                  
+                              
+                                  <h3 style="color: #fff" class="mb-2">₹ {{dashboard.current_wallet_balance}}</h3>
+                                  <h6 style="color: #fff"  class="card-title mb-0">CURRENT WALLET BALANCE</h6>
+                              </div>
+                              
+                          </div>
+                      </div>
+                  </div>
+                  <div  class="col lg:w-auto" *ngIf="!loading[0]">
+                      <div class="card mb-0  l-bg-8">
+                          <div class="flex justify-content-between mb-3">
+                              <div>
+                                  
+                              
+                                  <h3 style="color: #fff" class="mb-2">₹ {{dashboard.opening_balance}}</h3>
+                                  <h6 style="color: #fff"  class="card-title mb-0">OPENING BALANCE</h6>
+                              </div>
+                              
+                          </div>
+                      </div>
+                  </div>
+                  <div  class="col lg:w-auto" *ngIf="!loading[0]">
+                      <div class="card mb-0  l-bg-9">
+                          <div class="flex justify-content-between mb-3">
+                              <div>
+                                  
+                              
+                                  <h3 style="color: #fff" class="mb-2">₹ {{dashboard.net_difference}}</h3>
+                                  <h6 style="color: #fff"  class="card-title mb-0">NET DIFFERENCE</h6>
+                              </div>
+                              
+                          </div>
+                      </div>
+                  </div>
+              </div>
+                      
+                   <div class="col-12">
+                      <div class="grid p-fluid" [formGroup]="mainForm">
+                   
+              
+                          <div class="col-12 md:col-3 lg:col-3">
+                              <label for="state">Opening Balance<span style="color: red;">*</span></label>
+                              <input type="number" pInputText formControlName="opening_balance"  (blur)="Calculation()" [ngClass]="{'ng-invalid ng-dirty': mainForm.controls.opening_balance.touched && mainForm.controls.opening_balance.invalid}" />
+                          </div>  
+                          <div class="col-12 md:col-3 lg:col-3">
+                              <label for="state">Current Wallet Balance<span style="color: red;">*</span></label>
+                              <input type="number" pInputText formControlName="current_wallet_balance" (blur)="Calculation()"   [ngClass]="{'ng-invalid ng-dirty': mainForm.controls.current_wallet_balance.touched && mainForm.controls.current_wallet_balance.invalid}" />
+                          </div>  
+                         
+                          <div class="col-12 md:col-4 lg:col-4">
+                              <label for="state">Commision (%)<span style="color: red;">*</span></label>
+                              <div class="flex">  <input type="number" pInputText formControlName="commission_rate"  (blur)="Calculation()"  [ngClass]="{'ng-invalid ng-dirty': mainForm.controls.commission_rate.touched && mainForm.controls.commission_rate.invalid}" />
+                                <button pButton pRipple type="button" [loading]="loading[0]" class="ml-2  p-button-sm" label="Save" (click)="SaveMain(mainForm.value)"></button>
+              
+                            </div>  
+                        </div>  
+              
+                          
+                      </div>
+                   </div>
+  
+              <div class="card">
+                <h5>Detail</h5>
+                  <div class="grid p-fluid" [formGroup]="detailForm">
+               
+          
+                      <div class="col-12 md:col-3 lg:col-3">
+                          <label htmlFor="state">From (Firm Name)<span style="color: red;">*</span></label>
+            
+                          <p-dropdown 
+                          formControlName="account_id" 
+                          [options]="accountList"
+                          optionLabel="account_name"
+                          optionValue="account_id"
+                          placeholder="Select"
+                          [filter]="true"
+                          class="dropdown"
+                          [ngClass]="{'ng-invalid ng-dirty': detailForm.controls.account_id.touched && detailForm.controls.account_id.invalid}" 
+                          />
+                      </div>  
+                      <div class="col-12 md:col-3 lg:col-3">
+                          <label for="state">Transfer Bank<span style="color: red;">*</span></label>
+                          <input type="text" pInputText formControlName="transfer_bank"   (blur)="Calculation()"   [ngClass]="{'ng-invalid ng-dirty': detailForm.controls.transfer_bank.touched && detailForm.controls.transfer_bank.invalid}" />
+                      </div>  
+                     
+                      <div class="col-12 md:col-3 lg:col-3">
+                        <label for="state">Client<span style="color: red;">*</span></label>
+                        <input type="text" pInputText formControlName="client"   [ngClass]="{'ng-invalid ng-dirty': detailForm.controls.client.touched && detailForm.controls.client.invalid}" />
+                    </div>
+                      <div class="col-12 md:col-3 lg:col-3">
+                          <label for="state">Amount<span style="color: red;">*</span></label>
+                          <input type="number" pInputText formControlName="amount"  (blur)="Calculation()"  [ngClass]="{'ng-invalid ng-dirty': detailForm.controls.amount.touched && detailForm.controls.amount.invalid}" />
+                      </div>  
+                      <div class="col-12 md:col-3 lg:col-3">
+                          <label for="state">UTR<span style="color: red;">*</span></label>
+                          <input type="text" pInputText formControlName="utr"  (blur)="Calculation()"  [ngClass]="{'ng-invalid ng-dirty': detailForm.controls.utr.touched && detailForm.controls.utr.invalid}" />
+                      </div>  
+                      <div class="col-12 md:col-6 lg:col-6">
+                          <label for="state">Detail<span style="color: red;">*</span></label>
+                          <div class="flex"> 
+                            <input type="text" pInputText formControlName="detail"   [ngClass]="{'ng-invalid ng-dirty': detailForm.controls.detail.touched && detailForm.controls.detail.invalid}" />
+                            <button pButton pRipple type="button" [loading]="loading[0]" label="Save" class="ml-2  p-button-sm" (click)="SaveDetail(detailForm.value,'account_transfer_outside')"></button>
+                        </div>  
+                    </div>  
+          
+                      
+          
+                  </div>
+               </div>
+               <div  *ngIf="mainList.outside && mainList.outside.length>0"  class="col-12 xl:col-12">
+                  
+                  <p-table #dt3 [value]="mainList.outside"    dataKey="id"
+                  [rows]="100"
+                  [rowsPerPageOptions]="[10, 25, 50]"
+                  [loading]="loading[3]"
+                  [paginator]="true" [globalFilterFields]="['account_name','transfer_bank','amount','utr','detail']" responsiveLayout="scroll">
+                      <ng-template pTemplate="caption">
+                          <div class="flex justify-content-between flex-column sm:flex-row">
+                              <button pButton label="Clear" class="p-button-outlined mb-2" icon="pi pi-filter-slash" (click)="clear(dt3)"></button>
+                              <button
+                                pButton
+                                label="Export to Excel"
+                                class="p-button-success"
+                                icon="pi pi-file-excel"
+                                (click)="exportToExcel(mainList.outside)"
+                              ></button>
+                              <span class="p-input-icon-left mb-2">
+                                  <i class="pi pi-search"></i>
+                                  <input pInputText type="text" #filter (input)="onGlobalFilter(dt3, $event)" placeholder="Search Keyword" class="w-full"/>
+                              </span>
+                          </div>
+                      </ng-template>
+                      
+                      <ng-template pTemplate="header">
+                          <tr>
+                              <th class="th">From (Firm Name)</th>
+                              <th class="th">Transfer Bank  </th>
+                              <th class="th">Client</th>
+                              <th class="th">Amount</th>
+                              <th class="th">UTR</th>
+                              <th class="th">Detail</th>
+                              <th class="th"> Date</th>
+                              <th class="th">Create By</th>
+                              <th class="th">Edit</th>
+                          </tr>
+                      </ng-template>
+                      <ng-template pTemplate="body" let-mainList >
+                          <tr *ngIf="!loading[1]">
+                              <td  class="td">
+                                  {{mainList.account_name }}
+                              </td>
+                              <td  class="td">
+                                  {{mainList.transfer_bank }}
+                              </td>
+                              <td  class="td">
+                                  {{mainList.client }}
+                              </td>
+                              <td  class="td">
+                                  {{mainList.amount  | indianCurrency }}
+                              </td>
+                              <td  class="td">
+                                  {{mainList.utr }}
+                              </td>
+                              <td  class="td">
+                                  {{mainList.detail }}
+                              </td>
+                              <td  class="td">
+                                  {{ mainList.create_date | date: 'dd/MM/yyyy hh:mm a' }}
+                              </td>
+                              <td  class="td">
+                                  {{mainList.create_by }}
+                              </td>
+                              <td  class="td">
+                                <button pButton pRipple type="button" icon="pi pi-pencil" (click)="GetDetail(mainList)"></button>
+                              </td>
+                              
+                          </tr>
+                      </ng-template>
+                      <ng-template pTemplate="footer">
+                        <tr>
+                          <td colspan="3" class="td text-right"><strong>Total:</strong></td>
+                          <td class="td">
+                              <strong>{{this.mainForm.value.total_account_transfer_outside | indianCurrency }}</strong>
+                          </td>
+                        </tr>
+                      </ng-template>
+                      <ng-template pTemplate="emptymessage">
+                          <tr>
+                              <td colspan="8">No data found.</td>
+                          </tr>
+                      </ng-template>
+                      <ng-template pTemplate="loadingbody" *ngIf="loading[3]">
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          <tr>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                              <td><p-skeleton /></td>
+                             
+                          </tr>
+                          
+                      </ng-template>
+                  </p-table>
+                 
+           
+            </div>
+            </p-tabPanel>
+           
+        </p-tabView>
+
+
+    </div>
+
+</div>
+<p-dialog  header="Add Bank" [modal]="true" [(visible)]="visible[0]"   [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+    <div class="col-12">
+        <div class="grid p-fluid" [formGroup]="bankForm">
+     
+            <div class="col-12 md:col-3 lg:col-3">
+                <label for="state"> Bank Name<span style="color: red;">*</span></label>
+                <input type="text" pInputText formControlName="bank_name"  [ngClass]="{'ng-invalid ng-dirty': bankForm.controls.bank_name.touched && bankForm.controls.bank_name.invalid}" />
+            </div>  
+            <button pButton pRipple type="button" [loading]="loading[4]" label="Save" (click)="SaveBank(bankForm.value)"></button>
+
+        </div>
+     </div>
+     
+</p-dialog>
+<p-dialog  header="Add Account" [modal]="true" [(visible)]="visible[1]" [style]="{  height: '50vh' }"  [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+    <div class="col-12">
+        <div class="grid p-fluid" [formGroup]="accountForm">
+     
+            <div class="col-12 md:col-3 lg:col-3">
+                <label for="state"> Company Name<span style="color: red;">*</span></label>
+                <input type="text" pInputText formControlName="company_name"   [ngClass]="{'ng-invalid ng-dirty': accountForm.controls.company_name.touched && accountForm.controls.company_name.invalid}" />
+            </div>  
+            <div class="col-12 md:col-3 lg:col-3">
+                <label htmlFor="state">Bank<span style="color: red;">*</span></label>
+  
+                <p-dropdown 
+                formControlName="bank_id" 
+                [options]="bankList"
+                optionLabel="bank_name"
+                optionValue="bank_id"
+                placeholder="Select"
+                [filter]="true"
+                class="dropdown"
+                [ngClass]="{'ng-invalid ng-dirty': accountForm.controls.bank_id.touched && accountForm.controls.bank_id.invalid}" 
+                />
+            </div>  
+         
+           
+            <div class="col-12 md:col-3 lg:col-3">
+                <label for="state">Limit<span style="color: red;">*</span></label>
+                <input type="number" pInputText formControlName="limit"  [ngClass]="{'ng-invalid ng-dirty': accountForm.controls.limit.touched && accountForm.controls.limit.invalid}" />
+            </div>  
+           
+            <div class="col-12 md:col-3 lg:col-3">
+                <label htmlFor="state">Type<span style="color: red;">*</span></label>
+  
+                <p-dropdown 
+                formControlName="type" 
+                [options]="typeList"
+                optionLabel="name"
+                optionValue="value"
+                placeholder="Select"
+                [filter]="true"
+                class="dropdown"
+                [ngClass]="{'ng-invalid ng-dirty': accountForm.controls.type.touched && accountForm.controls.type.invalid}" 
+                />
+            </div>  
+
+            <button pButton pRipple type="button" [loading]="loading[3]" label="Save" (click)="SaveAccount(accountForm.value)"></button>
+
+        </div>
+     </div>
+     
+    </p-dialog>

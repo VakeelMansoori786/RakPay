@@ -1,0 +1,60 @@
+<p-toast key="tst" position="top-center"></p-toast>
+<div class="col-12">
+    <div class="card">
+      <form (ngSubmit)="Deallocation()" class="p-fluid grid formgrid" #updateAssignForm="ngForm">
+        <!-- UDF1 -->
+     
+
+        <!-- UDF2 -->
+        <div class="col-12 md:col-3">
+          <label for="UDF2">PG<span style="color: red;">*</span></label>
+          <p-dropdown 
+          [(ngModel)]="criteriaUpdateAssign.Udf2" 
+          [options]="pgList"
+          name="Udf2"
+          optionLabel="Text"
+          optionText="Value"
+          filterBy="Value"
+          [filter]="true"
+          [showClear]="true"
+          (onChange)="GetPayoutAccount($event.value.Value)"
+
+          placeholder="Select PG" required
+          [ngClass]="{'ng-invalid ng-dirty': updateAssignForm.submitted && updateAssignForm.controls['Udf2']?.errors?.required}"/>
+        </div>
+
+        <div class="col-12 md:col-3">
+          <label for="AccountName">Account Name (update)</label>
+          <p-dropdown 
+          [(ngModel)]="criteriaUpdateAssign.AccountName" 
+          [options]="pgAccountList"
+          name="AccountName"
+          optionLabel="Text"
+          optionText="Value"
+          filterBy="Value"
+          [filter]="true"
+          [showClear]="true"
+
+          placeholder="Select Account" required
+          [ngClass]="{'ng-invalid ng-dirty': updateAssignForm.submitted && updateAssignForm.controls['AccountName']?.errors?.required}"/>
+
+        </div>
+
+
+
+        <!-- Account IFSC -->
+     
+      
+
+        <!-- Submit Button -->
+        <div class="col-3" style="padding-top: 1.25rem;">
+          <button pButton type="submit"  [loading]="loading" label="Update" [style.width]="'150px'"></button>
+        </div>
+      </form>
+
+
+      
+      
+    
+    </div>
+  </div>

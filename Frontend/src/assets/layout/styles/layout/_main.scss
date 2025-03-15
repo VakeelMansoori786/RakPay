@@ -1,0 +1,101 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+    font-size: $scale;
+}
+
+body {
+    font-family: var(--font-family);
+    color: var(--text-color);
+    background-color: var(--surface-ground);
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+.layout-wrapper {
+    min-height: 100vh;
+}
+p-checkbox{
+    padding-top: 5px;
+    padding-right: 5px;
+}
+.l-bg-1 {
+    background-image: linear-gradient(to left, #ff7e5f, #feb47b) !important; /* New gradient: Peach to Yellow */
+    color: #fff !important;
+    padding: 1.5rem;
+    border-radius: 12px;
+}
+
+.l-bg-2 {
+    background-image: linear-gradient(to left, #6a11cb, #2575fc) !important; /* New gradient: Purple to Blue */
+    color: #fff !important;
+    padding: 1.5rem;
+    border-radius: 12px;
+}
+
+.l-bg-3 {
+    background-image: linear-gradient(45deg, #ff6a00, #ee0979) !important; /* New gradient: Orange to Red */
+    color: #fff !important;
+    padding: 1.5rem;
+    border-radius: 12px;
+}
+
+.l-bg-4 {
+    background-image: linear-gradient(to left, #56ccf2, #2f80ed) !important; /* New gradient: Light Blue to Dark Blue */
+    color: #fff !important;
+    padding: 1.5rem;
+    border-radius: 12px;
+}
+
+
+
+
+.text-danger {
+    color: #dc3545  !important;
+}
+ .p-datatable {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+ .p-datatable .p-datatable-thead > tr > th {
+  background-color: var(--primary-color);
+//   color: white;
+  text-align: center;
+  padding: 10px;
+  border: 1px solid #ddd;
+}
+
+ .p-datatable .p-datatable-tbody > tr > td {
+
+  border: 1px solid #ddd;
+ 
+
+}
+
+ .p-datatable .p-datatable-tbody > tr:hover {
+  background-color:  var(--surface-hover);
+}
+
+//  .p-datatable .p-paginator {
+//   background-color: #f8f9fa;
+
+// }
+// .p-datatable-tbody tr:nth-child(even) {
+//     background-color: #f9f9f9;
+//   }
+  
+//   .p-datatable-tbody tr:nth-child(odd) {
+//     background-color: #ffffff;
+//   }

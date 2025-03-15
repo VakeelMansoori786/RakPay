@@ -1,0 +1,509 @@
+<p-toast key="tst"></p-toast>
+<div class="col-12">
+    <div class="card">
+        <h5>Payin Reconcile Report</h5>
+        <div class="formgroup-inline" [formGroup]="mainForm">
+   
+            <div class="field">
+                <label for="state"> Date</label>
+                <p-calendar 
+                    formControlName="date" 
+                    [ngClass]="{'ng-invalid ng-dirty': mainForm.controls.date.touched && mainForm.controls.date.invalid}" 
+                    dateFormat="dd/mm/yy" 
+                    [showIcon]="true" 
+                    [showOnFocus]="false" />
+            </div>  
+
+           
+            <button *ngIf="Id=='0'" pButton pRipple type="submit" [loading]="loading[0]" label="Reconcile" (click)="GetAccountSuccess()"></button>
+        </div>
+    </div>
+
+</div>
+
+<div class="col-12 xl:col-12" *ngIf="mainList.manual_account">
+    <div class="card">
+        <h5>Manual Account</h5>
+        <p-table #dt1 [value]="mainList.manual_account" dataKey="id"
+        [rows]="100"
+        [rowsPerPageOptions]="[10, 25, 50]"
+        [loading]="loading[0]"
+        [paginator]="true" 
+        [globalFilterFields]="['manual_success','account_name','auto_success']" 
+        responsiveLayout="scroll">
+        
+        <ng-template pTemplate="caption">
+            <div class="flex justify-content-between flex-column sm:flex-row">
+                <button pButton label="Clear" class="p-button-outlined mb-2" icon="pi pi-filter-slash" (click)="clear(dt1)"></button>
+                <span class="p-input-icon-left mb-2">
+                    <i class="pi pi-search"></i>
+                    <input pInputText type="text" #filter (input)="onGlobalFilter(dt1, $event)" placeholder="Search Keyword" class="w-full"/>
+                </span>
+            </div>
+        </ng-template>
+        
+        <ng-template pTemplate="header">
+            <tr>
+                <th class="th">Account</th>
+                <th class="th">Opening Balance</th>
+                <th class="th">CREDIT</th>
+                <th class="th">DEBIT</th>
+                <th class="th">Closing Balance</th>
+                <th class="th">Txn not in Statement</th>
+                <th class="th">Internal Transfer</th>
+                <th class="th">Rush DB (Auto Success)</th>
+                <th class="th">Rush DB (Manual Success)</th>
+                <th class="th">Rush DB Total</th>
+                <th class="th">Payin Mismatch</th>
+            </tr>
+        </ng-template>
+        
+        <ng-template pTemplate="body" let-mainList>
+            <tr *ngIf="!loading[0]" [ngClass]="{ 'invalid-row': !mainList.isValid }">
+                <td><strong>{{mainList['account_name']}}</strong></td>
+                <td [pEditableColumn]="mainList['opening_balance']" pEditableColumnField="opening_balance">
+                    <p-cellEditor>
+                        <ng-template  pTemplate="input">
+                            <input 
+                                pInputText
+                                type="number"
+                                [(ngModel)]="mainList['opening_balance']"
+            (blur)="validateRow(mainList)"
+                                required />
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                            {{mainList['opening_balance']}}
+                        </ng-template>
+                    </p-cellEditor>
+                </td>
+                <td [pEditableColumn]="mainList['credit']" pEditableColumnField="credit">
+                    <p-cellEditor>
+                        <ng-template  pTemplate="input">
+                            <input
+                                pInputText
+                                type="number"
+                                [(ngModel)]="mainList['credit']"
+                                (blur)="validateRow(mainList)"
+                                required />
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                            {{mainList['credit']}}
+                        </ng-template>
+                    </p-cellEditor>
+                </td>
+                <td [pEditableColumn]="mainList['debit']" pEditableColumnField="debit">
+                    <p-cellEditor>
+                        <ng-template  pTemplate="input">
+                            <input
+                                pInputText
+                                type="number"
+                                [(ngModel)]="mainList['debit']"
+                                (blur)="validateRow(mainList)"
+                                required />
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                            {{mainList['debit']}}
+                        </ng-template>
+                    </p-cellEditor>
+                </td>
+                <td [pEditableColumn]="mainList['closing_balance']" pEditableColumnField="closing_balance">
+                    <p-cellEditor>
+                        <ng-template  pTemplate="input">
+                            <input
+                                pInputText
+                                type="number"
+                                [(ngModel)]="mainList['closing_balance']"
+                                (blur)="validateRow(mainList)"
+                                required />
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                            {{mainList['closing_balance']}}
+                        </ng-template>
+                    </p-cellEditor>
+                </td>
+                <td [pEditableColumn]="mainList['not_in_statement']" pEditableColumnField="not_in_statement">
+                    <p-cellEditor>
+                        <ng-template  pTemplate="input">
+                            <input
+                                pInputText
+                                type="number"
+                                [(ngModel)]="mainList['not_in_statement']"
+                                required />
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                            {{mainList['not_in_statement']}}
+                        </ng-template>
+                    </p-cellEditor>
+                </td>
+                <td [pEditableColumn]="mainList['internal_transfer']" pEditableColumnField="internal_transfer">
+                    <p-cellEditor>
+                        <ng-template  pTemplate="input">
+                            <input
+                                pInputText
+                                type="number"
+                                [(ngModel)]="mainList['internal_transfer']"
+                                required />
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                            {{mainList['internal_transfer']}}
+                        </ng-template>
+                    </p-cellEditor>
+                </td>
+                <td>{{mainList['auto_success']}}</td>
+                <td>{{mainList['manual_success']}}</td>
+                <td>
+                    {{ (mainList['not_in_statement'] || 0) + (mainList['auto_success'] || 0) + (mainList['manual_success'] || 0) }}
+                </td>
+                <td>
+                    {{ (mainList['credit'] || 0) - ((mainList['not_in_statement'] || 0) + (mainList['auto_success'] || 0) + (mainList['manual_success'] || 0)) - (mainList['internal_transfer'] || 0) }}
+                </td>
+                
+            </tr>
+            
+        </ng-template>
+        
+        <ng-template pTemplate="footer">
+            <tr *ngIf="mainList?.manual_account?.length">
+                <td  style="font-weight: bold;">Total</td>
+                <td>{{ getCalculation(['opening_balance'], 'manual') }}</td>
+                <td>{{ getCalculation(['credit'], 'manual') }}</td>
+                <td>{{ getCalculation(['debit'], 'manual') }}</td>
+                <td>{{ getCalculation(['closing_balance'], 'manual') }}</td>
+                <td>{{ getCalculation(['not_in_statement'], 'manual') }}</td>
+                <td>{{ getCalculation(['internal_transfer'], 'manual') }}</td>
+                <td>{{ getCalculation(['auto_success'], 'manual') }}</td>
+                <td>{{ getCalculation(['manual_success'], 'manual') }}</td>
+                <td> {{ getCalculation(['not_in_statement', 'auto_success', 'manual_success'], 'manual') }}</td>
+                <td>{{ getCalculation(['credit', 'auto_success', 'internal_transfer'], 'manual') }}</td>
+            </tr>
+            
+        </ng-template>
+    </p-table>
+    
+
+     
+    </div>
+    <div class="card">
+        <h5>P2P Account</h5>
+        <p-table #dt2 [value]="mainList.rush" dataKey="id"
+        [rows]="100"
+        [rowsPerPageOptions]="[10, 25, 50]"
+        [loading]="loading[0]"
+        [paginator]="true" 
+        [globalFilterFields]="['manual_success','account_name','auto_success']" 
+        responsiveLayout="scroll">
+        
+        <ng-template pTemplate="caption">
+            <div class="flex justify-content-between flex-column sm:flex-row">
+                <button pButton label="Clear" class="p-button-outlined mb-2" icon="pi pi-filter-slash" (click)="clear(dt2)"></button>
+                <span class="p-input-icon-left mb-2">
+                    <i class="pi pi-search"></i>
+                    <input pInputText type="text" #filter (input)="onGlobalFilter(dt2, $event)" placeholder="Search Keyword" class="w-full"/>
+                </span>
+            </div>
+        </ng-template>
+        
+        <ng-template pTemplate="header">
+            <tr>
+                <th class="th">Account</th>
+                <th class="th">Opening Balance</th>
+                <th class="th">CREDIT</th>
+                <th class="th">DEBIT</th>
+                <th class="th">Closing Balance</th>
+                <th class="th">Txn not in Statement</th>
+                <th class="th">Internal Transfer</th>
+                <th class="th">Rush DB (Auto Success)</th>
+                <th class="th">Rush DB (Manual Success)</th>
+                <th class="th">Rush DB Total</th>
+                <th class="th">Payin Mismatch</th>
+            </tr>
+        </ng-template>
+        
+        <ng-template pTemplate="body" let-mainList>
+            <tr *ngIf="!loading[0]" [ngClass]="{ 'invalid-row': !mainList.isValid }">
+                <td><strong>{{mainList['account_name']}}</strong></td>
+                <td [pEditableColumn]="mainList['opening_balance']" pEditableColumnField="opening_balance">
+                    <p-cellEditor>
+                        <ng-template  pTemplate="input">
+                            <input 
+                                pInputText
+                                type="number"
+                                [(ngModel)]="mainList['opening_balance']"
+            (blur)="validateRow(mainList)"
+                                
+                                required />
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                            {{mainList['opening_balance']}}
+                        </ng-template>
+                    </p-cellEditor>
+                </td>
+                <td [pEditableColumn]="mainList['credit']" pEditableColumnField="credit">
+                    <p-cellEditor>
+                        <ng-template  pTemplate="input">
+                            <input
+                                pInputText
+                                type="number"
+                                [(ngModel)]="mainList['credit']"
+                                (blur)="validateRow(mainList)"
+                                required />
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                            {{mainList['credit']}}
+                        </ng-template>
+                    </p-cellEditor>
+                </td>
+                <td [pEditableColumn]="mainList['debit']" pEditableColumnField="debit">
+                    <p-cellEditor>
+                        <ng-template  pTemplate="input">
+                            <input
+                                pInputText
+                                type="number"
+                                [(ngModel)]="mainList['debit']"
+                                (blur)="validateRow(mainList)"
+                                required />
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                            {{mainList['debit']}}
+                        </ng-template>
+                    </p-cellEditor>
+                </td>
+                <td [pEditableColumn]="mainList['closing_balance']" pEditableColumnField="closing_balance">
+                    <p-cellEditor>
+                        <ng-template  pTemplate="input">
+                            <input
+                                pInputText
+                                type="number"
+                                [(ngModel)]="mainList['closing_balance']"
+                                (blur)="validateRow(mainList)"
+                                required />
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                            {{mainList['closing_balance']}}
+                        </ng-template>
+                    </p-cellEditor>
+                </td>
+                <td [pEditableColumn]="mainList['not_in_statement']" pEditableColumnField="not_in_statement">
+                    <p-cellEditor>
+                        <ng-template  pTemplate="input">
+                            <input
+                                pInputText
+                                type="number"
+                                [(ngModel)]="mainList['not_in_statement']"
+                                required />
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                            {{mainList['not_in_statement']}}
+                        </ng-template>
+                    </p-cellEditor>
+                </td>
+                <td [pEditableColumn]="mainList['internal_transfer']" pEditableColumnField="internal_transfer">
+                    <p-cellEditor>
+                        <ng-template  pTemplate="input">
+                            <input
+                                pInputText
+                                type="number"
+                                [(ngModel)]="mainList['internal_transfer']"
+                                required />
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                            {{mainList['internal_transfer']}}
+                        </ng-template>
+                    </p-cellEditor>
+                </td>
+                <td>{{mainList['auto_success']}}</td>
+                <td>{{mainList['manual_success']}}</td>
+                <td>
+                    {{ (mainList['not_in_statement'] || 0) + (mainList['auto_success'] || 0) + (mainList['manual_success'] || 0) }}
+                </td>
+                <td>
+                    {{ (mainList['credit'] || 0) - ((mainList['not_in_statement'] || 0) + (mainList['auto_success'] || 0) + (mainList['manual_success'] || 0)) - (mainList['internal_transfer'] || 0) }}
+                </td>
+                
+            </tr>
+            
+        </ng-template>
+        
+        <ng-template pTemplate="footer">
+            <tr *ngIf="mainList?.rush?.length">
+                <td  style="font-weight: bold;">Total</td>
+                <td>{{ getCalculation(['opening_balance'], 'rush') }}</td>
+                <td>{{ getCalculation(['credit'], 'rush') }}</td>
+                <td>{{ getCalculation(['debit'], 'rush') }}</td>
+                <td>{{ getCalculation(['closing_balance'], 'rush') }}</td>
+                <td>{{ getCalculation(['not_in_statement'], 'rush') }}</td>
+                <td>{{ getCalculation(['internal_transfer'], 'rush') }}</td>
+                <td>{{ getCalculation(['auto_success'], 'rush') }}</td>
+                <td>{{ getCalculation(['manual_success'], 'rush') }}</td>
+                <td> {{ getCalculation(['not_in_statement', 'auto_success', 'manual_success'], 'rush') }}</td>
+                <td>{{ getCalculation(['credit', 'auto_success', 'internal_transfer'], 'rush') }}</td>
+            </tr>
+            
+        </ng-template>
+    </p-table>
+    
+
+      
+    </div>
+    
+    <div class="card">
+        <h5>Parking Account</h5>
+        <p-table #dt3 [value]="mainList.parking" dataKey="id"
+        [rows]="100"
+        [rowsPerPageOptions]="[10, 25, 50]"
+        [loading]="loading[0]"
+        [paginator]="true" 
+        [globalFilterFields]="['opening_balance','account_name','credit','debit','closing_balance']" 
+        responsiveLayout="scroll">
+        
+        <ng-template pTemplate="caption">
+            <div class="flex justify-content-between flex-column sm:flex-row">
+                <button pButton label="Clear" class="p-button-outlined mb-2" icon="pi pi-filter-slash" (click)="clear(dt3)"></button>
+                <span class="p-input-icon-left mb-2">
+                    <i class="pi pi-search"></i>
+                    <input pInputText type="text" #filter (input)="onGlobalFilter(dt3, $event)" placeholder="Search Keyword" class="w-full"/>
+                </span>
+            </div>
+        </ng-template>
+        
+        <ng-template pTemplate="header">
+            <tr>
+                <th class="th">Account</th>
+                <th class="th">Opening Balance</th>
+                <th class="th">CREDIT</th>
+                <th class="th">DEBIT</th>
+                <th class="th">Closing Balance</th>
+            </tr>
+        </ng-template>
+        
+        <ng-template pTemplate="body" let-mainList>
+            <tr *ngIf="!loading[0]"  [ngClass]="{ 'invalid-row': !mainList.isValid }">
+                <td [pEditableColumn]="mainList['account_name']" pEditableColumnField="account_name">
+                    <p-cellEditor>
+                        <ng-template  pTemplate="input">
+                            <input 
+                                pInputText
+                                type="text"
+                                placeholder="account name"
+                                [(ngModel)]="mainList['account_name']"
+                                required />
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                            {{mainList['account_name']}}
+                        </ng-template>
+                    </p-cellEditor>
+                </td>
+                <td [pEditableColumn]="mainList['opening_balance']" pEditableColumnField="opening_balance">
+                    <p-cellEditor>
+                        <ng-template  pTemplate="input">
+                            <input 
+                                pInputText
+                                type="number"
+                                [(ngModel)]="mainList['opening_balance']"
+            (blur)="validateRow(mainList)"
+                                required />
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                            {{mainList['opening_balance']}}
+                        </ng-template>
+                    </p-cellEditor>
+                </td>
+                <td [pEditableColumn]="mainList['credit']" pEditableColumnField="credit">
+                    <p-cellEditor>
+                        <ng-template  pTemplate="input">
+                            <input
+                                pInputText
+                                type="number"
+                                [(ngModel)]="mainList['credit']"
+                                (blur)="validateRow(mainList)"
+                                required />
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                            {{mainList['credit']}}
+                        </ng-template>
+                    </p-cellEditor>
+                </td>
+                <td [pEditableColumn]="mainList['debit']" pEditableColumnField="debit">
+                    <p-cellEditor>
+                        <ng-template  pTemplate="input">
+                            <input
+                                pInputText
+                                type="number"
+                                [(ngModel)]="mainList['debit']"
+                                (blur)="validateRow(mainList)"
+                                required />
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                            {{mainList['debit']}}
+                        </ng-template>
+                    </p-cellEditor>
+                </td>
+                <td [pEditableColumn]="mainList['closing_balance']" pEditableColumnField="closing_balance">
+                    <p-cellEditor>
+                        <ng-template  pTemplate="input">
+                            <input
+                                pInputText
+                                type="number"
+                                [(ngModel)]="mainList['closing_balance']"
+                                (blur)="validateRow(mainList)"
+                                required />
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                            {{mainList['closing_balance']}}
+                        </ng-template>
+                    </p-cellEditor>
+                </td>
+               
+               
+                
+            </tr>
+            
+        </ng-template>
+        
+        <ng-template pTemplate="footer">
+            <tr *ngIf="mainList?.rush?.length">
+                <td  style="font-weight: bold;">Total</td>
+                <td>{{ getCalculation(['opening_balance'], 'parking') }}</td>
+                <td>{{ getCalculation(['credit'], 'parking') }}</td>
+                <td>{{ getCalculation(['debit'], 'parking') }}</td>
+                <td>{{ getCalculation(['closing_balance'], 'parking') }}</td>
+               
+            </tr>
+            
+        </ng-template>
+    </p-table>
+    
+
+      
+    </div>
+    <div class="card">
+        <h5>Summary as per Statements </h5>
+        <table>
+            <tr>
+                <th class="th ts">Opening Balance </th>
+                <th class="th ts">Total  Credited</th>
+                <th class="th ts">Total  Debited</th>
+                <th class="th ts">Diff (CR-DR)</th>
+                <th class="th ts">Closing Balance </th>
+                <th class="th ts">Mismatch as per statement</th>
+            </tr>
+            <tr>
+                <td class="td ts">{{opening_balance}}</td>
+                <td class="td ts">{{credit}}</td>
+                <td class="td ts">{{debit}}</td>
+                <td class="td ts">{{difference}}</td>
+                <td class="td ts">{{closing_balance}}</td>
+                <td class="td ts" style="color: white;background-color: red;">{{mismatch_statement}}</td>
+            </tr>
+        </table>
+    </div>
+    <div class="row">
+
+        <div class=" flex flex-wrap gap-2 justify-center">
+            <p-button label="Save" [loading]="loading[1]" (onClick)="Save()"  size="small"  />
+            <p-button label="Reload" (onClick)="Reload()" size="small" />
+
+    </div>
+   
+</div>
+    </div>

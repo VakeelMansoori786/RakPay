@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RakPayAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2deef2adf5b33e92a102600d8ff2f075c5c42753")]
 [assembly: System.Reflection.AssemblyProductAttribute("RakPayAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RakPayAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

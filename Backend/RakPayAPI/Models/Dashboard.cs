@@ -163,4 +163,11 @@ namespace RakPayAPI.Models
         public string tim { get; set; }
         public string date { get; set; }
     }
+
+    public class ResponseModel
+    {
+        public bool isvalid { get; set; }
+        public string msg { get; set; }
+        public object data { get; set; }
+    }
 }

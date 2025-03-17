@@ -8,6 +8,7 @@ namespace RakPayAPI.Interface
         public Task<List<SelectListItem>> GetPGAccount(string pgName);
         public Task<List<SelectListItem>> GetPGAccountList();
         public Task<List<SelectListItem>> GetClientList();
+        public Task<List<SelectListItem>> GetGeneralMasterListAsync(string listName);
         Task<List<string>> GetMultiClientAccessList(string username);
     }
 }

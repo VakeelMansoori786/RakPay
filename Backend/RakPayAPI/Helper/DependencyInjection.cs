@@ -17,6 +17,7 @@ namespace RakPayAPI.Helper
             services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<IDashboardRepository, DashboardRepository>();
             services.AddScoped<ICommonRepository, CommonRepository>();
+            services.AddScoped<IOperationRepository, OperationRepository>();
             services.AddScoped<IUnitOfWork, UnitOfWork>();
 
 

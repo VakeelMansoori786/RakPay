@@ -55,13 +55,13 @@ export class MisService {
 
 
 GetList(model:any) {
-  return this.httpClient.post(`${baseApiUrl}/api/MIS/Transaction/GetList`,model)
+  return this.httpClient.post(`${baseApiUrl}/api/Operation/Transaction/GetList`,model)
  }
  ResendPayinWebhook(model:any) {
-   return this.httpClient.post(`${baseApiUrl}/api/MIS/Transaction/ResendPayinWebhook`,model)
+   return this.httpClient.post(`${baseApiUrl}/api/Operation/Transaction/ResendPayinWebhook`,model)
   }
   UpdateRefundStatus(model:any) {
-    return this.httpClient.post(`${baseApiUrl}/api/MIS/Transaction/UpdateRefundStatus`,model)
+    return this.httpClient.post(`${baseApiUrl}/api/Operation/Transaction/UpdateRefundStatus`,model)
    }
  
 
@@ -70,20 +70,20 @@ GetList(model:any) {
 
 //#region Transaction
 GetGeneralMasterList(model:any) {
-  return this.httpClient.get(`${baseApiUrl}/api/MIS/GetGeneralMasterList?listName=${model}`)
+  return this.httpClient.get(`${baseApiUrl}/api/Operation/GetGeneralMasterList?listName=${model}`)
  }
  GetWithdrawalList(model:any) {
-   return this.httpClient.post(`${baseApiUrl}/api/MIS/Withdrawal/GetWithdrawalList`,model)
+   return this.httpClient.post(`${baseApiUrl}/api/Operation/Withdrawal/GetWithdrawalList`,model)
   }
   
  ResendPayoutWebhook(model:any) {
-  return this.httpClient.post(`${baseApiUrl}/api/MIS/Withdrawal/ResendPayoutWebhook`,model)
+  return this.httpClient.post(`${baseApiUrl}/api/Operation/Withdrawal/ResendPayoutWebhook`,model)
  }
  CancelPendingPayout(model:any) {
-  return this.httpClient.post(`${baseApiUrl}/api/MIS/Withdrawal/CancelPendingPayout`,model)
+  return this.httpClient.post(`${baseApiUrl}/api/Operation/Withdrawal/CancelPendingPayout`,model)
  }
  MakePayoutFailed(model:any) {
-  return this.httpClient.post(`${baseApiUrl}/api/MIS/Withdrawal/MakePayoutFailed`,model)
+  return this.httpClient.post(`${baseApiUrl}/api/Operation/Withdrawal/MakePayoutFailed`,model)
  }
 //#endregion
 //#endregion

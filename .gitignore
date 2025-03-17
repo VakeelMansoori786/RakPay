@@ -1,0 +1,22 @@
+# Ignore Visual Studio files
+.vs/
+*.suo
+*.user
+*.cache
+*.tlog
+*.obj
+*.log
+*.pdb
+*.VC.db
+*.VC.opendb
+*.ipch
+Backup*/
+
+Backend/RakPay/.vs/
+Backend/RakPay/bin/
+Backend/RakPay/obj/
+Backend/RakPayAPI/bin/
+Backend/RakPayAPI/obj/
+Backend/JWTAuthenticationManager/bin/
+Backend/JWTAuthenticationManager/obj/
+

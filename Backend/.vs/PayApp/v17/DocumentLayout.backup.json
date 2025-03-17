@@ -3,52 +3,88 @@
   "WorkspaceRootPath": "D:\\project\\RakPay\\Backend\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\repository\\dashboardrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\repository\\dashboardrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\interface\\idashboardrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\interface\\idashboardrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\repository\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\repository\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\interface\\iunitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\interface\\iunitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\repository\\commonrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\repository\\commonrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\interface\\icommonrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\interface\\icommonrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\repository\\dashboardrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\repository\\dashboardrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\repository\\opearationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\repository\\opearationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\helper\\dbfunctions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\helper\\dbfunctions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\helper\\dependencyinjection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\helper\\dependencyinjection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\controllers\\operationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\controllers\\operationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\interface\\iunitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\interface\\iunitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\interface\\icommonrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\interface\\icommonrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\helper\\common.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\helper\\common.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\helper\\safeconversion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\helper\\safeconversion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\repository\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\repository\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\repository\\unitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\repository\\unitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\interface\\ioperationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\interface\\ioperationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\models\\dashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\models\\dashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\models\\operation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\models\\operation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\interface\\idashboardrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\interface\\idashboardrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\interface\\iuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\interface\\iuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A294CBEF-EF70-49BD-8445-99C52D698F55}|JWTAuthenticationManager\\JWTAuthenticationManager.csproj|d:\\project\\rakpay\\backend\\jwtauthenticationmanager\\jwttokenhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -57,22 +93,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{A294CBEF-EF70-49BD-8445-99C52D698F55}|JWTAuthenticationManager\\JWTAuthenticationManager.csproj|d:\\project\\rakpay\\backend\\jwtauthenticationmanager\\models\\authrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A294CBEF-EF70-49BD-8445-99C52D698F55}|JWTAuthenticationManager\\JWTAuthenticationManager.csproj|solutionrelative:jwtauthenticationmanager\\models\\authrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\helper\\dependencyinjection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\helper\\dependencyinjection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\repository\\unitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\repository\\unitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\models\\dashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\models\\dashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|d:\\project\\rakpay\\backend\\rakpayapi\\interface\\iuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{30C4D3FC-F755-4DC5-A48D-9AAA5D41C33C}|RakPayAPI\\RakPayAPI.csproj|solutionrelative:rakpayapi\\interface\\iuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A294CBEF-EF70-49BD-8445-99C52D698F55}|JWTAuthenticationManager\\JWTAuthenticationManager.csproj|d:\\project\\rakpay\\backend\\jwtauthenticationmanager\\customjwtauthextension.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -94,65 +114,26 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "HomeController.cs",
-              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Controllers\\HomeController.cs",
-              "RelativeDocumentMoniker": "RakPayAPI\\Controllers\\HomeController.cs",
-              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Controllers\\HomeController.cs",
-              "RelativeToolTip": "RakPayAPI\\Controllers\\HomeController.cs",
-              "ViewState": "AgIAACkAAAAAAAAAAAAmwDgAAAA7AAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "DashboardRepository.cs",
+              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Repository\\DashboardRepository.cs",
+              "RelativeDocumentMoniker": "RakPayAPI\\Repository\\DashboardRepository.cs",
+              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Repository\\DashboardRepository.cs",
+              "RelativeToolTip": "RakPayAPI\\Repository\\DashboardRepository.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAA1wCUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-10T09:42:42.602Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "UserRepository.cs",
-              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Repository\\UserRepository.cs",
-              "RelativeDocumentMoniker": "RakPayAPI\\Repository\\UserRepository.cs",
-              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Repository\\UserRepository.cs",
-              "RelativeToolTip": "RakPayAPI\\Repository\\UserRepository.cs",
-              "ViewState": "AgIAABgAAAAAAAAAAAAvwCcAAAAOAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-08T11:15:17.651Z",
+              "WhenOpened": "2025-03-10T10:33:33.994Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 8,
-              "Title": "DBFunctions.cs",
-              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Helper\\DBFunctions.cs",
-              "RelativeDocumentMoniker": "RakPayAPI\\Helper\\DBFunctions.cs",
-              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Helper\\DBFunctions.cs",
-              "RelativeToolTip": "RakPayAPI\\Helper\\DBFunctions.cs",
-              "ViewState": "AgIAAC0AAAAAAAAAAADgv00AAAAlAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-08T11:29:54.407Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "UserController.cs",
-              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Controllers\\UserController.cs",
-              "RelativeDocumentMoniker": "RakPayAPI\\Controllers\\UserController.cs",
-              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Controllers\\UserController.cs",
-              "RelativeToolTip": "RakPayAPI\\Controllers\\UserController.cs",
-              "ViewState": "AgIAAA4AAAAAAAAAAAAxwBQAAAAkAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-08T10:32:08.701Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
               "Title": "ICommonRepository.cs",
               "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Interface\\ICommonRepository.cs",
               "RelativeDocumentMoniker": "RakPayAPI\\Interface\\ICommonRepository.cs",
               "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Interface\\ICommonRepository.cs",
               "RelativeToolTip": "RakPayAPI\\Interface\\ICommonRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAqAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAABDAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-03-10T10:01:10.686Z",
               "EditorCaption": ""
@@ -160,32 +141,183 @@
             {
               "$type": "Document",
               "DocumentIndex": 6,
-              "Title": "CommonRepository.cs",
-              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Repository\\CommonRepository.cs",
-              "RelativeDocumentMoniker": "RakPayAPI\\Repository\\CommonRepository.cs",
-              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Repository\\CommonRepository.cs",
-              "RelativeToolTip": "RakPayAPI\\Repository\\CommonRepository.cs",
-              "ViewState": "AgIAAD0AAAAAAAAAAAAiwFQAAABTAAAAAAAAAA==",
+              "Title": "OperationController.cs",
+              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Controllers\\OperationController.cs",
+              "RelativeDocumentMoniker": "RakPayAPI\\Controllers\\OperationController.cs",
+              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Controllers\\OperationController.cs",
+              "RelativeToolTip": "RakPayAPI\\Controllers\\OperationController.cs",
+              "ViewState": "AgIAAHUAAAAAAAAAAAAIwEUAAAA0AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-10T10:02:53.32Z",
+              "WhenOpened": "2025-03-16T15:09:51.652Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 7,
               "Title": "IUnitOfWork.cs",
               "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Interface\\IUnitOfWork.cs",
               "RelativeDocumentMoniker": "RakPayAPI\\Interface\\IUnitOfWork.cs",
               "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Interface\\IUnitOfWork.cs",
               "RelativeToolTip": "RakPayAPI\\Interface\\IUnitOfWork.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAARAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-03-08T10:34:09.676Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 4,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Program.cs",
+              "RelativeDocumentMoniker": "RakPayAPI\\Program.cs",
+              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Program.cs",
+              "RelativeToolTip": "RakPayAPI\\Program.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAADgvx0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-08T11:21:09.807Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "DependencyInjection.cs",
+              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Helper\\DependencyInjection.cs",
+              "RelativeDocumentMoniker": "RakPayAPI\\Helper\\DependencyInjection.cs",
+              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Helper\\DependencyInjection.cs",
+              "RelativeToolTip": "RakPayAPI\\Helper\\DependencyInjection.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAuwBMAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-08T11:19:18.324Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "DBFunctions.cs",
+              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Helper\\DBFunctions.cs",
+              "RelativeDocumentMoniker": "RakPayAPI\\Helper\\DBFunctions.cs",
+              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Helper\\DBFunctions.cs",
+              "RelativeToolTip": "RakPayAPI\\Helper\\DBFunctions.cs",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAvwFUAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-08T11:29:54.407Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "OpearationRepository.cs",
+              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Repository\\OpearationRepository.cs",
+              "RelativeDocumentMoniker": "RakPayAPI\\Repository\\OpearationRepository.cs",
+              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Repository\\OpearationRepository.cs",
+              "RelativeToolTip": "RakPayAPI\\Repository\\OpearationRepository.cs",
+              "ViewState": "AgIAAIcFAAAAAAAAAAAwwOcFAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-16T15:25:04.901Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CommonRepository.cs",
+              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Repository\\CommonRepository.cs",
+              "RelativeDocumentMoniker": "RakPayAPI\\Repository\\CommonRepository.cs",
+              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Repository\\CommonRepository.cs",
+              "RelativeToolTip": "RakPayAPI\\Repository\\CommonRepository.cs",
+              "ViewState": "AgIAAGgAAAAAAAAAAAAmwJEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-10T10:02:53.32Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Common.cs",
+              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Helper\\Common.cs",
+              "RelativeDocumentMoniker": "RakPayAPI\\Helper\\Common.cs",
+              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Helper\\Common.cs",
+              "RelativeToolTip": "RakPayAPI\\Helper\\Common.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-08T10:51:51.439Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "UserRepository.cs",
+              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Repository\\UserRepository.cs",
+              "RelativeDocumentMoniker": "RakPayAPI\\Repository\\UserRepository.cs",
+              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Repository\\UserRepository.cs",
+              "RelativeToolTip": "RakPayAPI\\Repository\\UserRepository.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAADgvx0AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-08T11:15:17.651Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "SafeConversion.cs",
+              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Helper\\SafeConversion.cs",
+              "RelativeDocumentMoniker": "RakPayAPI\\Helper\\SafeConversion.cs",
+              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Helper\\SafeConversion.cs",
+              "RelativeToolTip": "RakPayAPI\\Helper\\SafeConversion.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-16T17:19:16.518Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "UnitOfWork.cs",
+              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Repository\\UnitOfWork.cs",
+              "RelativeDocumentMoniker": "RakPayAPI\\Repository\\UnitOfWork.cs",
+              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Repository\\UnitOfWork.cs",
+              "RelativeToolTip": "RakPayAPI\\Repository\\UnitOfWork.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-08T10:34:40.575Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Dashboard.cs",
+              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Models\\Dashboard.cs",
+              "RelativeDocumentMoniker": "RakPayAPI\\Models\\Dashboard.cs",
+              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Models\\Dashboard.cs",
+              "RelativeToolTip": "RakPayAPI\\Models\\Dashboard.cs",
+              "ViewState": "AgIAAJsAAAAAAAAAAAAgwKsAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-10T10:40:53.982Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Operation.cs",
+              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Models\\Operation.cs",
+              "RelativeDocumentMoniker": "RakPayAPI\\Models\\Operation.cs",
+              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Models\\Operation.cs",
+              "RelativeToolTip": "RakPayAPI\\Models\\Operation.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAYAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-16T15:19:01.335Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "IOperationRepository.cs",
+              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Interface\\IOperationRepository.cs",
+              "RelativeDocumentMoniker": "RakPayAPI\\Interface\\IOperationRepository.cs",
+              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Interface\\IOperationRepository.cs",
+              "RelativeToolTip": "RakPayAPI\\Interface\\IOperationRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-16T15:21:17.603Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
               "Title": "IDashboardRepository.cs",
               "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Interface\\IDashboardRepository.cs",
               "RelativeDocumentMoniker": "RakPayAPI\\Interface\\IDashboardRepository.cs",
@@ -193,120 +325,7 @@
               "RelativeToolTip": "RakPayAPI\\Interface\\IDashboardRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAuwBMAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-10T09:45:06.373Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "DashboardRepository.cs",
-              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Repository\\DashboardRepository.cs",
-              "RelativeDocumentMoniker": "RakPayAPI\\Repository\\DashboardRepository.cs",
-              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Repository\\DashboardRepository.cs",
-              "RelativeToolTip": "RakPayAPI\\Repository\\DashboardRepository.cs",
-              "ViewState": "AgIAAIUCAAAAAAAAAAAmwGgDAABuAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-10T10:33:33.994Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "Common.cs",
-              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Helper\\Common.cs",
-              "RelativeDocumentMoniker": "RakPayAPI\\Helper\\Common.cs",
-              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Helper\\Common.cs",
-              "RelativeToolTip": "RakPayAPI\\Helper\\Common.cs",
-              "ViewState": "AgIAABAAAAAAAAAAAADgvyMAAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-08T10:51:51.439Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\appsettings.json",
-              "RelativeDocumentMoniker": "RakPayAPI\\appsettings.json",
-              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\appsettings.json",
-              "RelativeToolTip": "RakPayAPI\\appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAABFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-03-10T06:08:21.284Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "AuthRequest.cs",
-              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\JWTAuthenticationManager\\Models\\AuthRequest.cs",
-              "RelativeDocumentMoniker": "JWTAuthenticationManager\\Models\\AuthRequest.cs",
-              "ToolTip": "D:\\project\\RakPay\\Backend\\JWTAuthenticationManager\\Models\\AuthRequest.cs",
-              "RelativeToolTip": "JWTAuthenticationManager\\Models\\AuthRequest.cs",
-              "ViewState": "AgIAAAsAAAAAAAAAAAAAwBUAAAAbAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-08T10:17:48.115Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "JwtTokenHandler.cs",
-              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\JWTAuthenticationManager\\JwtTokenHandler.cs",
-              "RelativeDocumentMoniker": "JWTAuthenticationManager\\JwtTokenHandler.cs",
-              "ToolTip": "D:\\project\\RakPay\\Backend\\JWTAuthenticationManager\\JwtTokenHandler.cs",
-              "RelativeToolTip": "JWTAuthenticationManager\\JwtTokenHandler.cs",
-              "ViewState": "AgIAABIAAAAAAAAAAAAjwCQAAAAyAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-08T10:15:02.196Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "DependencyInjection.cs",
-              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Helper\\DependencyInjection.cs",
-              "RelativeDocumentMoniker": "RakPayAPI\\Helper\\DependencyInjection.cs",
-              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Helper\\DependencyInjection.cs",
-              "RelativeToolTip": "RakPayAPI\\Helper\\DependencyInjection.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAuwBMAAAA6AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-08T11:19:18.324Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "Program.cs",
-              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Program.cs",
-              "RelativeDocumentMoniker": "RakPayAPI\\Program.cs",
-              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Program.cs",
-              "RelativeToolTip": "RakPayAPI\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAsAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-08T11:21:09.807Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "UnitOfWork.cs",
-              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Repository\\UnitOfWork.cs",
-              "RelativeDocumentMoniker": "RakPayAPI\\Repository\\UnitOfWork.cs",
-              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Repository\\UnitOfWork.cs",
-              "RelativeToolTip": "RakPayAPI\\Repository\\UnitOfWork.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAtAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-08T10:34:40.575Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "Dashboard.cs",
-              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Models\\Dashboard.cs",
-              "RelativeDocumentMoniker": "RakPayAPI\\Models\\Dashboard.cs",
-              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Models\\Dashboard.cs",
-              "RelativeToolTip": "RakPayAPI\\Models\\Dashboard.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKUAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-10T10:40:53.982Z"
+              "WhenOpened": "2025-03-10T09:45:06.373Z"
             },
             {
               "$type": "Document",
@@ -323,6 +342,67 @@
             {
               "$type": "Document",
               "DocumentIndex": 18,
+              "Title": "UserController.cs",
+              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Controllers\\UserController.cs",
+              "RelativeDocumentMoniker": "RakPayAPI\\Controllers\\UserController.cs",
+              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Controllers\\UserController.cs",
+              "RelativeToolTip": "RakPayAPI\\Controllers\\UserController.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAABQAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-08T10:32:08.701Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "RakPayAPI\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "RakPayAPI\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAADgAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-10T09:42:42.602Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\RakPayAPI\\appsettings.json",
+              "RelativeDocumentMoniker": "RakPayAPI\\appsettings.json",
+              "ToolTip": "D:\\project\\RakPay\\Backend\\RakPayAPI\\appsettings.json",
+              "RelativeToolTip": "RakPayAPI\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-03-10T06:08:21.284Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "AuthRequest.cs",
+              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\JWTAuthenticationManager\\Models\\AuthRequest.cs",
+              "RelativeDocumentMoniker": "JWTAuthenticationManager\\Models\\AuthRequest.cs",
+              "ToolTip": "D:\\project\\RakPay\\Backend\\JWTAuthenticationManager\\Models\\AuthRequest.cs",
+              "RelativeToolTip": "JWTAuthenticationManager\\Models\\AuthRequest.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAAwBUAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-08T10:17:48.115Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "JwtTokenHandler.cs",
+              "DocumentMoniker": "D:\\project\\RakPay\\Backend\\JWTAuthenticationManager\\JwtTokenHandler.cs",
+              "RelativeDocumentMoniker": "JWTAuthenticationManager\\JwtTokenHandler.cs",
+              "ToolTip": "D:\\project\\RakPay\\Backend\\JWTAuthenticationManager\\JwtTokenHandler.cs",
+              "RelativeToolTip": "JWTAuthenticationManager\\JwtTokenHandler.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAjwCQAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-08T10:15:02.196Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
               "Title": "CustomJwtAuthExtension.cs",
               "DocumentMoniker": "D:\\project\\RakPay\\Backend\\JWTAuthenticationManager\\CustomJwtAuthExtension.cs",
               "RelativeDocumentMoniker": "JWTAuthenticationManager\\CustomJwtAuthExtension.cs",

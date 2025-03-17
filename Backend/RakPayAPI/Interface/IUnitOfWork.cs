@@ -5,5 +5,6 @@
         IUserRepository User { get; }
         ICommonRepository Common { get; }
         IDashboardRepository Dashboard { get; }
+        IOperationRepository Operation { get; }
     }
 }

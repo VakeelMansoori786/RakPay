@@ -132,5 +132,36 @@ namespace RakPayAPI.Repository
             }
             return items;
         }
+
+        public async Task<List<SelectListItem>> GetGeneralMasterListAsync(string listName)
+        {
+            var items = new List<SelectListItem>();
+            try
+            {
+                var dt = await _dbFunctions.ExecuteDataTableAsync("SELECT Code, Descr FROM tbl_generalmaster WHERE ListName = @listName;",
+                   new Dictionary<string, object>() { { "listName", listName } });
+
+                foreach (DataRow item in dt.Rows)
+                {
+
+                    items.Add(new SelectListItem
+                    {
+                        Value = item["Code"].ToString(),
+                        Text = item["Descr"].ToString()
+                    });
+                }
+            }
+            catch (MySqlException ex)
+            {
+                throw new Exception($"Database error occurred : {ex.Message}", ex);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"An unexpected error occurred : {ex.Message}", ex);
+            }
+            return items;
+
+            
+        }
     }
 }

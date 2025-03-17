@@ -140,3 +140,4 @@ D:\project\RakPay\Backend\RakPayAPI\obj\Debug\net8.0\refint\RakPayAPI.dll
 D:\project\RakPay\Backend\RakPayAPI\obj\Debug\net8.0\RakPayAPI.pdb
 D:\project\RakPay\Backend\RakPayAPI\obj\Debug\net8.0\RakPayAPI.genruntimeconfig.cache
 D:\project\RakPay\Backend\RakPayAPI\obj\Debug\net8.0\ref\RakPayAPI.dll
+D:\project\RakPay\Backend\RakPayAPI\obj\Debug\net8.0\RakPayAPI.sourcelink.json

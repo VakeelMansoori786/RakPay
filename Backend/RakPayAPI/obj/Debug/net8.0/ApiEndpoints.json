@@ -276,6 +276,134 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "RakPayAPI.Controllers.OperationController",
+    "Method": "GetGeneralMasterList",
+    "RelativePath": "api/Operation/GetGeneralMasterList",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "listName",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RakPayAPI.Controllers.OperationController",
+    "Method": "GetList",
+    "RelativePath": "api/Operation/Transaction/GetList",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "model",
+        "Type": "RakPayAPI.Models.DsTransaction",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RakPayAPI.Controllers.OperationController",
+    "Method": "ResendPayinWebhook",
+    "RelativePath": "api/Operation/Transaction/ResendPayinWebhook",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "model",
+        "Type": "RakPayAPI.Models.DsTransaction",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RakPayAPI.Controllers.OperationController",
+    "Method": "UpdateRefundStatus",
+    "RelativePath": "api/Operation/Transaction/UpdateRefundStatus",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "model",
+        "Type": "RakPayAPI.Models.DsTransaction",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RakPayAPI.Controllers.OperationController",
+    "Method": "CancelPendingPayout",
+    "RelativePath": "api/Operation/Withdrawal/CancelPendingPayout",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "model",
+        "Type": "RakPayAPI.Models.Withdrawal",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RakPayAPI.Controllers.OperationController",
+    "Method": "GetWithdrawalList",
+    "RelativePath": "api/Operation/Withdrawal/GetWithdrawalList",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "model",
+        "Type": "RakPayAPI.Models.Withdrawal",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RakPayAPI.Controllers.OperationController",
+    "Method": "MakePayoutFailed",
+    "RelativePath": "api/Operation/Withdrawal/MakePayoutFailed",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "model",
+        "Type": "RakPayAPI.Models.Withdrawal",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RakPayAPI.Controllers.OperationController",
+    "Method": "ResendPayoutWebhook",
+    "RelativePath": "api/Operation/Withdrawal/ResendPayoutWebhook",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "model",
+        "Type": "RakPayAPI.Models.Withdrawal",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "RakPayAPI.Controllers.UserController",
     "Method": "ChangePassword",
     "RelativePath": "api/User/ChangePassword",

@@ -12,6 +12,7 @@
 *.ipch
 Backup*/
 
+Backend/.vs/
 Backend/RakPay/.vs/
 Backend/RakPay/bin/
 Backend/RakPay/obj/
